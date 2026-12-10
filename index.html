@@ -6,13 +6,12 @@
 
     <meta
       name="description"
-      content="HeBuilds LLC provides bathroom remodeling throughout Greater Cincinnati. Explore completed projects and request a free quote."
+      content="HeBuilds LLC specializes in full and half bathroom remodeling in Butler, Clermont, Hamilton and Warren counties, Ohio. Request a free quote."
     />
 
-    <title>Cincinnati Bathroom Remodeling | HeBuilds LLC</title>
+    <title>Bathroom Remodeling in Greater Cincinnati | HeBuilds LLC</title>
 
     <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
 
     <style>
       /* TOP BAR CONTACT INFORMATION */
@@ -208,142 +207,89 @@
       }
 
       /* Bathroom services slideshow */
-      .bath-slideshow {
-        width: 100%;
-        max-width: 360px;
-        margin: 0 auto;
-      }
-      .bath-slides {
-        position: relative;
-        aspect-ratio: 3 / 4;
-        max-height: 420px;
-        overflow: hidden;
-        background: #182c49;
-        border-radius: 8px;
-      }
-      .bath-slide {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        opacity: 0;
-        transition: opacity 0.65s ease;
-      }
-      .bath-slide.is-active {
-        opacity: 1;
-      }
-      .bath-prev,
-      .bath-next {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        background: rgba(0, 0, 0, 0.65);
-        color: white;
-        border: 0;
-        border-radius: 50%;
-        width: 42px;
-        height: 42px;
-        cursor: pointer;
-        z-index: 2;
-      }
-      .bath-prev {
-        left: 10px;
-      }
-      .bath-next {
-        right: 10px;
-      }
-      .bath-controls {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: center;
-        gap: 8px;
-        padding: 12px 6px;
-      }
-      .bath-toggle {
-        background: #182c49;
-        color: white;
-        border: 0;
-        border-radius: 4px;
-        padding: 8px 12px;
-        cursor: pointer;
-      }
-      .bath-dots {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-      .bath-dot {
-        width: 24px;
-        height: 24px;
-        display: grid;
-        place-items: center;
-        border: 0;
-        background: transparent;
-        cursor: pointer;
-      }
-      .bath-dot::after {
-        content: "";
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: #9ca3af;
-      }
-      .bath-dot[aria-current="true"]::after {
-        background: #182c49;
-      }
-      .bath-slideshow button:focus-visible {
-        outline: 2px solid #3478bd;
-        outline-offset: 2px;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .bath-slide {
-          transition: none;
-        }
-      }
+      .bath-slideshow { width: 100%; max-width: 360px; margin: 0 auto; }
+      .bath-slides { position: relative; aspect-ratio: 3 / 4; max-height: 420px; overflow: hidden; background: #182c49; border-radius: 8px; }
+      .bath-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .65s ease; }
+      .bath-slide.is-active { opacity: 1; }
+      .bath-prev, .bath-next { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,.65); color: white; border: 0; border-radius: 50%; width: 42px; height: 42px; cursor: pointer; z-index: 2; }
+      .bath-prev { left: 10px; } .bath-next { right: 10px; }
+      .bath-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 12px 6px; }
+      .bath-toggle { background: #182c49; color: white; border: 0; border-radius: 4px; padding: 8px 12px; cursor: pointer; }
+      .bath-dots { display: flex; flex-wrap: wrap; justify-content: center; }
+      .bath-dot { width: 24px; height: 24px; display: grid; place-items: center; border: 0; background: transparent; cursor: pointer; }
+      .bath-dot::after { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #9ca3af; }
+      .bath-dot[aria-current="true"]::after { background: #182c49; }
+      .bath-slideshow button:focus-visible { outline: 2px solid #3478bd; outline-offset: 2px; }
+      @media (prefers-reduced-motion: reduce) { .bath-slide { transition: none; } }
     </style>
-
+  
     <!-- SEARCH ENGINE AND SOCIAL SHARING METADATA -->
-    <link
-      rel="canonical"
-      href="https://haney-code.github.io/hebuilds-llc/index.html"
-    />
+    <link rel="canonical" href="https://haney-code.github.io/hebuilds-llc/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="HeBuilds LLC" />
-    <meta
-      property="og:title"
-      content="Cincinnati Bathroom Remodeling | HeBuilds LLC"
-    />
-    <meta
-      property="og:description"
-      content="HeBuilds LLC provides bathroom remodeling throughout Greater Cincinnati. Explore completed projects and request a free quote."
-    />
-    <meta
-      property="og:url"
-      content="https://haney-code.github.io/hebuilds-llc/index.html"
-    />
-    <meta
-      property="og:image"
-      content="https://haney-code.github.io/hebuilds-llc/assets/quality-bathroom/img_2457.jpg"
-    />
+    <meta property="og:title" content="Bathroom Remodeling in Greater Cincinnati | HeBuilds LLC" />
+    <meta property="og:description" content="HeBuilds LLC specializes in full and half bathroom remodeling in Butler, Clermont, Hamilton and Warren counties, Ohio. Request a free quote." />
+    <meta property="og:url" content="https://haney-code.github.io/hebuilds-llc/" />
+    <meta property="og:image" content="https://haney-code.github.io/hebuilds-llc/assets/quality-bathroom/img_2457.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": "https://haney-code.github.io/hebuilds-llc/#business",
+  "name": "HeBuilds LLC",
+  "url": "https://haney-code.github.io/hebuilds-llc/",
+  "telephone": "+1-513-500-6096",
+  "email": "hebuildsllc@gmail.com",
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Butler County, Ohio"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Clermont County, Ohio"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Hamilton County, Ohio"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Warren County, Ohio"
+    }
+  ],
+  "image": "https://haney-code.github.io/hebuilds-llc/assets/quality-bathroom/img_2457.jpg",
+  "description": "HeBuilds LLC specializes in full and half bathroom remodeling in Butler, Clermont, Hamilton and Warren counties, Ohio. Request a free quote.",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Bathroom remodeling services",
+    "itemListElement": [
       {
-        "@context": "https://schema.org",
-        "@type": "HomeAndConstructionBusiness",
-        "@id": "https://haney-code.github.io/hebuilds-llc/index.html#business",
-        "name": "HeBuilds LLC",
-        "url": "https://haney-code.github.io/hebuilds-llc/index.html",
-        "telephone": "+1-513-500-6096",
-        "email": "hebuildsllc@gmail.com",
-        "areaServed": {
-          "@type": "Place",
-          "name": "Greater Cincinnati"
-        },
-        "image": "https://haney-code.github.io/hebuilds-llc/assets/quality-bathroom/img_2457.jpg"
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Full Bathroom Remodeling",
+          "provider": {
+            "@id": "https://haney-code.github.io/hebuilds-llc/#business"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Half Bathroom Remodeling",
+          "provider": {
+            "@id": "https://haney-code.github.io/hebuilds-llc/#business"
+          }
+        }
       }
+    ]
+  }
+}
     </script>
+      <script src="script.js" defer></script>
   </head>
 
   <body>
@@ -375,7 +321,7 @@
           <!-- COMPANY BRANDING -->
 
           <a
-            href="index.html"
+            href="./"
             class="nav__brand"
             aria-label="HeBuilds LLC home"
           >
@@ -401,11 +347,11 @@
 
           <ul class="nav__link--list">
             <li class="nav__item">
-              <a href="index.html" class="nav__link">Home</a>
+              <a href="./" class="nav__link">Home</a>
             </li>
 
             <li class="nav__item">
-              <a href="index.html#about" class="nav__link">About Us</a>
+              <a href="#about" class="nav__link">About Us</a>
             </li>
 
             <li class="nav__item">
@@ -413,17 +359,17 @@
             </li>
 
             <li class="nav__item">
-              <a href="index.html#testimonials" class="nav__link">
+              <a href="#testimonials" class="nav__link">
                 Testimonials
               </a>
             </li>
 
             <li class="nav__item">
-              <a href="index.html#quote" class="nav__link">Contact</a>
+              <a href="#quote" class="nav__link">Contact</a>
             </li>
 
             <li class="nav__item">
-              <a href="index.html#quote" class="nav__quote">
+              <a href="#quote" class="nav__quote">
                 Request a Free Quote
               </a>
             </li>
@@ -471,32 +417,30 @@
         </button>
 
         <div class="modal__links">
-          <a href="index.html" class="modal__link" onclick="closeMenu()">
+          <a href="./" class="modal__link" onclick="closeMenu()">
             Home
           </a>
 
-          <a href="index.html#about" class="modal__link" onclick="closeMenu()">
+          <a href="#about" class="modal__link" onclick="closeMenu()">
             About Us
           </a>
 
-          <a href="#services" class="modal__link" onclick="closeMenu()"
-            >Bathrooms</a
-          >
+          <a href="#services" class="modal__link" onclick="closeMenu()">Bathrooms</a>
 
           <a
-            href="index.html#testimonials"
+            href="#testimonials"
             class="modal__link"
             onclick="closeMenu()"
           >
             Testimonials
           </a>
 
-          <a href="index.html#quote" class="modal__link" onclick="closeMenu()">
+          <a href="#quote" class="modal__link" onclick="closeMenu()">
             Contact
           </a>
 
           <a
-            href="index.html#quote"
+            href="#quote"
             class="modal__link modal__link--primary"
             onclick="closeMenu()"
           >
@@ -517,15 +461,15 @@
             <div class="hero__content">
               <div class="hero__identity">
                 <h1>
-                  Transform Your Space.
-                  <span>Love Your Home.</span>
+                  <small class="hero__seo-label">Greater Cincinnati Bathroom Remodeling</small>
+                  Beautiful Bathrooms.
+                  <span>Built Around You.</span>
                 </h1>
               </div>
 
               <p class="hero__description">
                 HeBuilds LLC helps Greater Cincinnati homeowners bring their
-                remodeling visions to life with full and half bathroom
-                renovations.
+                remodeling visions to life with full and half bathroom renovations across Butler, Clermont, Hamilton and Warren counties in Ohio.
               </p>
 
               <div class="hero__actions">
@@ -566,9 +510,9 @@
 
               <p>
                 At HeBuilds LLC, we believe your home should reflect the way you
-                live. Whether you're updating a full bathroom or improving a
-                half bath, our goal is to deliver workmanship you can appreciate
-                for years to come.
+                live. Whether you're updating a full bathroom or improving a half bath,
+                our goal is to deliver
+                workmanship you can appreciate for years to come.
               </p>
 
               <p>
@@ -635,8 +579,8 @@
               <h2>Our Bathroom Remodeling Services</h2>
 
               <p>
-                Explore our bathroom remodeling services designed to improve the
-                comfort, functionality, and beauty of your home.
+                Explore our bathroom remodeling services designed
+                to improve the comfort, functionality, and beauty of your home.
               </p>
             </div>
 
@@ -644,110 +588,24 @@
               <!-- BATHROOM REMODELING -->
 
               <article class="service__card">
-                <div
-                  class="bath-slideshow"
-                  role="region"
-                  aria-label="Bathroom project slideshow"
-                >
+                <div class="bath-slideshow" role="region" aria-label="Bathroom project slideshow">
                   <div class="bath-slides">
-                    <img
-                      class="bath-slide is-active"
-                      src="assets/quality-bathroom/img_0018.jpeg"
-                      alt="Bathroom remodeling project photo 1"
-                      loading="lazy"
-                      aria-hidden="false"
-                    />
-                    <img
-                      class="bath-slide"
-                      src="assets/quality-bathroom/img_0304.jpeg"
-                      alt="Bathroom remodeling project photo 2"
-                      loading="lazy"
-                      aria-hidden="true"
-                    />
-                    <img
-                      class="bath-slide"
-                      src="assets/quality-bathroom/img_0305.jpeg"
-                      alt="Bathroom remodeling project photo 3"
-                      loading="lazy"
-                      aria-hidden="true"
-                    />
-                    <img
-                      class="bath-slide"
-                      src="assets/quality-bathroom/img_2457.jpg"
-                      alt="Bathroom remodeling project photo 4"
-                      loading="lazy"
-                      aria-hidden="true"
-                    />
-                    <img
-                      class="bath-slide"
-                      src="assets/quality-bathroom/img_2458.jpg"
-                      alt="Bathroom remodeling project photo 5"
-                      loading="lazy"
-                      aria-hidden="true"
-                    />
-                    <img
-                      class="bath-slide"
-                      src="assets/quality-bathroom/img_2460.jpg"
-                      alt="Bathroom remodeling project photo 6"
-                      loading="lazy"
-                      aria-hidden="true"
-                    />
-                    <img
-                      class="bath-slide"
-                      src="assets/quality-bathroom/img_2461.jpg"
-                      alt="Bathroom remodeling project photo 7"
-                      loading="lazy"
-                      aria-hidden="true"
-                    />
-                    <img
-                      class="bath-slide"
-                      src="assets/quality-bathroom/img_2462.JPG"
-                      alt="Bathroom remodeling project photo 8"
-                      loading="lazy"
-                      aria-hidden="true"
-                    />
-                    <img
-                      class="bath-slide"
-                      src="assets/quality-bathroom/img_2464.JPG"
-                      alt="Bathroom remodeling project photo 9"
-                      loading="lazy"
-                      aria-hidden="true"
-                    />
-                    <img
-                      class="bath-slide"
-                      src="assets/quality-bathroom/img_7267.jpeg"
-                      alt="Bathroom remodeling project photo 10"
-                      loading="lazy"
-                      aria-hidden="true"
-                    />
-                    <button
-                      type="button"
-                      class="bath-prev"
-                      aria-label="Previous photo"
-                    >
-                      &#10094;
-                    </button>
-                    <button
-                      type="button"
-                      class="bath-next"
-                      aria-label="Next photo"
-                    >
-                      &#10095;
-                    </button>
+                    <img class="bath-slide is-active" src="assets/quality-bathroom/img_0018.jpeg" alt="Bathroom remodeling project photo 1" loading="lazy" aria-hidden="false" />
+                    <img class="bath-slide" src="assets/quality-bathroom/img_0304.jpeg" alt="Bathroom remodeling project photo 2" loading="lazy" aria-hidden="true" />
+                    <img class="bath-slide" src="assets/quality-bathroom/img_0305.jpeg" alt="Bathroom remodeling project photo 3" loading="lazy" aria-hidden="true" />
+                    <img class="bath-slide" src="assets/quality-bathroom/img_2457.jpg" alt="Bathroom remodeling project photo 4" loading="lazy" aria-hidden="true" />
+                    <img class="bath-slide" src="assets/quality-bathroom/img_2458.jpg" alt="Bathroom remodeling project photo 5" loading="lazy" aria-hidden="true" />
+                    <img class="bath-slide" src="assets/quality-bathroom/img_2460.jpg" alt="Bathroom remodeling project photo 6" loading="lazy" aria-hidden="true" />
+                    <img class="bath-slide" src="assets/quality-bathroom/img_2461.jpg" alt="Bathroom remodeling project photo 7" loading="lazy" aria-hidden="true" />
+                    <img class="bath-slide" src="assets/quality-bathroom/img_2462.JPG" alt="Bathroom remodeling project photo 8" loading="lazy" aria-hidden="true" />
+                    <img class="bath-slide" src="assets/quality-bathroom/img_2464.JPG" alt="Bathroom remodeling project photo 9" loading="lazy" aria-hidden="true" />
+                    <img class="bath-slide" src="assets/quality-bathroom/img_7267.jpeg" alt="Bathroom remodeling project photo 10" loading="lazy" aria-hidden="true" />
+                    <button type="button" class="bath-prev" aria-label="Previous photo">&#10094;</button>
+                    <button type="button" class="bath-next" aria-label="Next photo">&#10095;</button>
                   </div>
                   <div class="bath-controls">
-                    <button
-                      type="button"
-                      class="bath-toggle"
-                      aria-label="Pause slideshow"
-                    >
-                      Pause
-                    </button>
-                    <div
-                      class="bath-dots"
-                      role="group"
-                      aria-label="Choose photo"
-                    ></div>
+                    <button type="button" class="bath-toggle" aria-label="Pause slideshow">Pause</button>
+                    <div class="bath-dots" role="group" aria-label="Choose photo"></div>
                   </div>
                 </div>
 
@@ -760,6 +618,7 @@
                     you're updating a full bathroom or improving a half bath, we
                     can help transform the space.
                   </p>
+
                 </div>
               </article>
             </div>
@@ -785,15 +644,7 @@
               </p>
             </div>
 
-            <div
-              style="
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 16px;
-                margin: -20px 0 32px;
-              "
-            >
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: -20px 0 32px">
               <div
                 style="
                   display: inline-flex;
@@ -836,19 +687,10 @@
                   background: #182c49;
                 "
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="36"
-                  height="36"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  style="flex-shrink: 0"
-                >
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true" style="flex-shrink: 0">
                   <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
                   <path d="m9 12 2 2 4-4" />
                 </svg>
@@ -901,9 +743,9 @@
                 <h3>Bathroom Remodel</h3>
 
                 <p class="testimonial__quote">
-                  "Terry was easy to work with, very polite and mannerly. He did
-                  a fantastic job remodeling our bathroom. I would definitely
-                  hire him again. He's a great guy."
+                  "Terry was easy to work with, very polite and mannerly. He
+                  did a fantastic job remodeling our bathroom. I would
+                  definitely hire him again. He's a great guy."
                 </p>
 
                 <div class="testimonial__customer">
@@ -998,17 +840,19 @@
          REQUEST A FREE QUOTE / CONTACT
       ======================================== -->
 
+      
       <section id="quote" class="quote">
         <div class="container">
           <div class="row quote__layout">
             <div class="quote__content">
               <p class="section__eyebrow">GET IN TOUCH</p>
 
-              <h2>Let's Talk About Your Next Project</h2>
+              <h2>Request a Free Bathroom Remodeling Quote</h2>
 
               <p>
-                Thinking about remodeling your bathroom? Tell us a little about
-                your project and we'll look forward to discussing your ideas.
+                Thinking about remodeling your bathroom? Tell us a
+                little about your project and we'll look forward to discussing
+                your ideas.
               </p>
 
               <div class="quote__highlights">
@@ -1116,12 +960,8 @@
 
                     <select id="service" name="Project Type" required>
                       <option value="">Select a service</option>
-                      <option value="Full Bathroom Remodeling">
-                        Full Bathroom Remodeling
-                      </option>
-                      <option value="Half Bathroom Remodeling">
-                        Half Bathroom Remodeling
-                      </option>
+                      <option value="Full Bathroom Remodeling">Full Bathroom Remodeling</option>
+                      <option value="Half Bathroom Remodeling">Half Bathroom Remodeling</option>
                     </select>
                   </div>
 
@@ -1197,7 +1037,7 @@
 
           <div class="footer__column footer__company">
             <a
-              href="index.html"
+              href="./"
               class="footer__logo"
               aria-label="HeBuilds LLC home"
             >
@@ -1205,8 +1045,8 @@
             </a>
 
             <p>
-              HeBuilds LLC provides bathroom remodeling services for homeowners
-              throughout Greater Cincinnati.
+              HeBuilds LLC provides bathroom remodeling services
+              for homeowners throughout Greater Cincinnati.
             </p>
           </div>
 
@@ -1216,29 +1056,18 @@
             <h3>Quick Links</h3>
 
             <ul class="footer__links">
-              <li><a href="index.html">Home</a></li>
-              <li><a href="index.html#about">About Us</a></li>
-              <li><a href="index.html#services">Services</a></li>
+              <li><a href="./">Home</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#services">Services</a></li>
               <li>
-                <a href="index.html#testimonials">Testimonials</a>
+                <a href="#testimonials">Testimonials</a>
               </li>
-              <li><a href="index.html#quote">Contact</a></li>
+
+              <li><a href="#quote">Contact</a></li>
             </ul>
           </div>
 
-          <!-- SERVICES -->
-
-          <div class="footer__column">
-            <h3>Our Services</h3>
-
-            <ul class="footer__links">
-              <li>
-                <a href="#services">Bathroom Remodeling</a>
-              </li>
-            </ul>
-          </div>
-
-          <!-- CONTACT -->
+<!-- CONTACT -->
 
           <div class="footer__column">
             <h3>Contact Us</h3>
@@ -1254,13 +1083,36 @@
             </p>
 
             <a
-              href="index.html#quote"
+              href="#quote"
               class="button button--primary footer__button"
             >
               Request a Free Quote
             </a>
           </div>
         </div>
+
+        <details id="service-areas" class="footer__areas">
+          <summary>Service Areas</summary>
+          <div class="footer__areas-grid">
+              <p style="grid-column: 1 / -1; text-align: center;">Proudly serving Butler, Clermont, Hamilton and Warren counties in Southwest Ohio.</p>
+              <div>
+                <h3>Butler County, Ohio</h3>
+                <p>Fairfield, Fairfield Township, Hamilton, Hanover Township, Lemon Township, Liberty Township, Madison Township, Middletown, Monroe, Morgan Township, Oxford, Ross Township, St. Clair Township, Trenton and West Chester Township, and surrounding communities.</p>
+              </div>
+              <div>
+                <h3>Clermont County, Ohio</h3>
+                <p>Amelia, Batavia, Batavia Township, Bethel, Goshen, Loveland, Miami Township, Milford, New Richmond, Owensville, Pierce Township, Stonelick Township, Tate Township, Union Township and Williamsburg, and surrounding communities.</p>
+              </div>
+              <div>
+                <h3>Hamilton County, Ohio</h3>
+                <p>Anderson Township, Blue Ash, Cincinnati, Colerain Township, Delhi Township, Green Township, Harrison, Indian Hill, Loveland, Madeira, Mariemont, Miami Township, Montgomery, Norwood, Sharonville, Springfield Township, Sycamore Township, Symmes Township, Whitewater Township and Wyoming, and surrounding communities.</p>
+              </div>
+              <div>
+                <h3>Warren County, Ohio</h3>
+                <p>Clearcreek Township, Deerfield Township, Franklin, Hamilton Township, Landen, Lebanon, Maineville, Mason, Morrow, Salem Township, South Lebanon, Springboro, Turtlecreek Township, Union Township and Waynesville, and surrounding communities.</p>
+              </div>
+          </div>
+        </details>
 
         <div class="row footer__bottom">
           <p>&copy; 2026 HeBuilds LLC. All Rights Reserved.</p>
@@ -1271,105 +1123,5 @@
     <!-- ========================================
        MOBILE MENU JAVASCRIPT
     ======================================== -->
-
-    <script>
-      function openMenu() {
-        document.body.classList.add("menu--open");
-
-        const menuButton = document.querySelector(".navbar .btn__menu");
-
-        if (menuButton) {
-          menuButton.setAttribute("aria-expanded", "true");
-        }
-      }
-
-      function closeMenu() {
-        document.body.classList.remove("menu--open");
-
-        const menuButton = document.querySelector(".navbar .btn__menu");
-
-        if (menuButton) {
-          menuButton.setAttribute("aria-expanded", "false");
-        }
-      }
-    </script>
-
-    <script>
-      (() => {
-        const root = document.querySelector(".bath-slideshow");
-        const slides = [...root.querySelectorAll(".bath-slide")];
-        const dots = root.querySelector(".bath-dots");
-        const toggle = root.querySelector(".bath-toggle");
-        let current = 0,
-          timer,
-          hovering = false,
-          focused = false;
-        let playing = !window.matchMedia("(prefers-reduced-motion: reduce)")
-          .matches;
-        const buttons = slides.map((_, i) => {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className = "bath-dot";
-          button.setAttribute("aria-label", `Show photo ${i + 1}`);
-          button.addEventListener("click", () => {
-            show(i);
-            schedule();
-          });
-          dots.append(button);
-          return button;
-        });
-        function show(i) {
-          current = (i + slides.length) % slides.length;
-          slides.forEach((slide, n) => {
-            slide.classList.toggle("is-active", n === current);
-            slide.setAttribute("aria-hidden", String(n !== current));
-            buttons[n].setAttribute("aria-current", String(n === current));
-          });
-        }
-        function schedule() {
-          clearInterval(timer);
-          toggle.textContent = playing ? "Pause" : "Play";
-          toggle.setAttribute(
-            "aria-label",
-            playing ? "Pause slideshow" : "Play slideshow",
-          );
-          if (playing && !hovering && !focused && !document.hidden)
-            timer = setInterval(() => show(current + 1), 4000);
-        }
-        root.querySelector(".bath-prev").addEventListener("click", () => {
-          show(current - 1);
-          schedule();
-        });
-        root.querySelector(".bath-next").addEventListener("click", () => {
-          show(current + 1);
-          schedule();
-        });
-        toggle.addEventListener("click", () => {
-          playing = !playing;
-          schedule();
-        });
-        root.addEventListener("mouseenter", () => {
-          hovering = true;
-          schedule();
-        });
-        root.addEventListener("mouseleave", () => {
-          hovering = false;
-          schedule();
-        });
-        root.addEventListener("focusin", () => {
-          focused = true;
-          schedule();
-        });
-        root.addEventListener("focusout", (e) => {
-          if (!root.contains(e.relatedTarget)) {
-            focused = false;
-            schedule();
-          }
-        });
-        document.addEventListener("visibilitychange", schedule);
-        show(0);
-        schedule();
-      })();
-    </script>
   </body>
 </html>

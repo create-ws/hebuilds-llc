@@ -2268,15 +2268,7 @@ footer .container {
 
   display: grid;
 
-  grid-template-columns:
-
-    minmax(0, 1.4fr)
-
-    minmax(0, 0.8fr)
-
-    minmax(0, 1fr)
-
-    minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.2fr);
 
   gap: 45px;
 
@@ -3868,44 +3860,6 @@ footer .container {
 
 }
 
-/* Tablet footer: align Our Services with the left edge of the HeBuilds column. */
-
-@media (min-width: 641px) and (max-width: 1024px) {
-
-  footer .footer__row > .footer__column:nth-child(3) {
-
-    grid-column: 1;
-
-    text-align: left;
-
-    justify-self: start;
-
-  }
-
-}
-
-/* Tablet: shift Our Services right to align with the H in the HeBuilds wordmark, past the logo symbol. */
-
-@media (min-width: 769px) and (max-width: 1024px) {
-
-  footer .footer__row > .footer__column:nth-child(3) {
-
-    margin-left: max(0px, calc(50% - 50px));
-
-  }
-
-}
-
-@media (min-width: 641px) and (max-width: 768px) {
-
-  footer .footer__row > .footer__column:nth-child(3) {
-
-    margin-left: max(0px, calc(100% - 50px));
-
-  }
-
-}
-
 /* Tablet: center the quote button across the ENTIRE footer, not just Contact Us. */
 
 @media (min-width: 641px) and (max-width: 1024px) {
@@ -3952,7 +3906,7 @@ footer .container {
 
   footer .footer__row > .footer__column:nth-child(2),
 
-  footer .footer__row > .footer__column:nth-child(4) {
+  footer .footer__row > .footer__column:nth-child(3) {
 
     margin-left: 16px;
 
@@ -3972,7 +3926,7 @@ footer .container {
 
   }
 
-  footer .footer__row > .footer__column:nth-child(4) {
+  footer .footer__row > .footer__column:nth-child(3) {
 
     position: static;
 
@@ -4084,7 +4038,7 @@ footer a.footer__button:hover {
 
   footer .footer__row > .footer__column:nth-child(2),
 
-  footer .footer__row > .footer__column:nth-child(4) {
+  footer .footer__row > .footer__column:nth-child(3) {
 
     margin-left: 32px;
 
@@ -4092,7 +4046,7 @@ footer a.footer__button:hover {
 
   /* Keep the contact description wrapped within its column. */
 
-  footer .footer__row > .footer__column:nth-child(4) > p {
+  footer .footer__row > .footer__column:nth-child(3) > p {
 
     max-width: 225px;
 
@@ -4164,3 +4118,81 @@ footer a.footer__button:hover {
   .testimonials__grid { grid-template-columns: 1fr; }
 }
 .nav__brand-tagline { white-space: normal; }
+
+/* Local service area section */
+.hero__identity h1 .hero__seo-label { display:block; font-size:clamp(14px,1.4vw,20px); line-height:1.4; font-weight:600; margin-bottom:12px; letter-spacing:0; }
+.seo-areas { padding:64px 0; scroll-margin-top:100px; }
+.seo-areas { background:#182c49; color:#fff; }
+.seo-areas .section__heading h2,.seo-areas .section__heading p { color:#fff; }
+.seo-county-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.seo-county-grid details { border:1px solid #8998ab; border-radius:8px; padding:16px 20px; }
+.seo-county-grid summary { cursor:pointer; font-weight:700; line-height:1.5; }
+.seo-county-grid details p { margin-top:12px; line-height:1.7; }
+.seo-area-note { text-align:center; margin-top:24px; line-height:1.6; }
+.seo-area-note a { color:inherit; text-decoration:underline; }
+.service__card--content h4 { margin-top:18px; }
+@media(max-width:640px){ .seo-county-grid { grid-template-columns:1fr; } .seo-areas { padding:40px 0; } }
+
+/* Compact expandable footer service areas */
+.footer__areas { margin: 24px 0; padding: 14px 0; border-top: 1px solid #8998ab; border-bottom: 1px solid #8998ab; color: inherit; scroll-margin-top: 100px; }
+.footer__areas summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; align-items: center; justify-content: center; position: relative; text-align: center; padding-inline: 24px; gap: 12px; }
+.footer__areas summary::-webkit-details-marker { display: none; }
+.footer__areas summary::after { content: ''; position: absolute; right: 4px; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-right: 4px; }
+.footer__areas[open] summary::after { transform: rotate(225deg); }
+.footer__areas summary:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.footer__areas-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+.footer__areas-grid h3 { font-size: 16px; margin-bottom: 8px; }
+.footer__areas-grid p, .footer__areas-note { font-size: 14px; line-height: 1.7; }
+.footer__areas-note { margin-top: 18px; }
+.footer__areas-note a { color: inherit; text-decoration: underline; }
+@media (max-width: 640px) { .footer__areas-grid { grid-template-columns: 1fr; } }
+
+/* Keep the copyright directly below the service area accordion. */
+.footer__areas {
+  margin-bottom: 0;
+  padding-block: 10px;
+}
+.footer__areas:not([open]) > .footer__areas-grid {
+  display: none;
+}
+.footer__areas + .footer__bottom {
+  margin-top: 0;
+  padding-top: 12px;
+  border-top: 0;
+}
+
+/* Three-column footer: contact spans the tablet row. */
+@media (min-width: 641px) and (max-width: 1024px) {
+  footer .footer__row > .footer__column:nth-child(3) { grid-column: 1 / -1; margin-left: 0; }
+}
+
+/* Balance the three footer columns and center the company identity. */
+footer .footer__company {
+  text-align: center;
+  justify-self: center;
+  width: 100%;
+}
+footer .footer__company p {
+  margin-inline: auto;
+}
+footer .footer__company .footer__logo {
+  margin-inline: auto;
+}
+@media (min-width: 1025px) {
+  footer .footer__row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    max-width: 1100px;
+    margin-inline: auto;
+  }
+  footer .footer__row > .footer__column:not(.footer__company) {
+    justify-self: center;
+  }
+}
+
+/* Raise the footer company logo and description on desktop. */
+@media (min-width: 1025px) {
+  footer .footer__company {
+    transform: translateY(-20px);
+  }
+}
