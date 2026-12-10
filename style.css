@@ -1414,7 +1414,7 @@ section[id] {
 
 }
 
-/* Portrait images for Basement and Bathroom Remodeling */
+/* Portrait images for Bathroom Remodeling */
 
 .service__card > img {
 
@@ -4104,7 +4104,7 @@ footer a.footer__button:hover {
 
 }
 
-/* Muted Services heading in the basement hamburger menu, matching Full Bathroom. */
+/* Muted Services heading in the hamburger menu. */
 
 @media (max-width: 1100px) {
 
@@ -4116,7 +4116,7 @@ footer a.footer__button:hover {
 
 }
 
-/* Always show the three remodeling links under a muted Services label. */
+/* Always show the remodeling links under a muted Services label. */
 
 @media (max-width: 1100px) {
 
@@ -4149,3 +4149,18 @@ footer a.footer__button:hover {
   }
 
 }
+
+/* Bathroom-only homepage layouts */
+.services__grid {
+  grid-template-columns: minmax(0, 620px);
+  justify-content: center;
+}
+.testimonials__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1000px;
+  margin-inline: auto;
+}
+@media (max-width: 768px) {
+  .testimonials__grid { grid-template-columns: 1fr; }
+}
+.nav__brand-tagline { white-space: normal; }

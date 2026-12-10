@@ -6,10 +6,10 @@
 
     <meta
       name="description"
-      content="HeBuilds LLC provides basement finishing and bathroom remodeling throughout Greater Cincinnati. Explore completed projects and request a free quote."
+      content="HeBuilds LLC provides bathroom remodeling throughout Greater Cincinnati. Explore completed projects and request a free quote."
     />
 
-    <title>Cincinnati Basement &amp; Bathroom Remodeling | HeBuilds LLC</title>
+    <title>Cincinnati Bathroom Remodeling | HeBuilds LLC</title>
 
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
@@ -206,32 +206,143 @@
           max-width: 800px;
         }
       }
+
+      /* Bathroom services slideshow */
+      .bath-slideshow {
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto;
+      }
+      .bath-slides {
+        position: relative;
+        aspect-ratio: 3 / 4;
+        max-height: 420px;
+        overflow: hidden;
+        background: #182c49;
+        border-radius: 8px;
+      }
+      .bath-slide {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        opacity: 0;
+        transition: opacity 0.65s ease;
+      }
+      .bath-slide.is-active {
+        opacity: 1;
+      }
+      .bath-prev,
+      .bath-next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.65);
+        color: white;
+        border: 0;
+        border-radius: 50%;
+        width: 42px;
+        height: 42px;
+        cursor: pointer;
+        z-index: 2;
+      }
+      .bath-prev {
+        left: 10px;
+      }
+      .bath-next {
+        right: 10px;
+      }
+      .bath-controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 6px;
+      }
+      .bath-toggle {
+        background: #182c49;
+        color: white;
+        border: 0;
+        border-radius: 4px;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      .bath-dots {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .bath-dot {
+        width: 24px;
+        height: 24px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+      .bath-dot::after {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #9ca3af;
+      }
+      .bath-dot[aria-current="true"]::after {
+        background: #182c49;
+      }
+      .bath-slideshow button:focus-visible {
+        outline: 2px solid #3478bd;
+        outline-offset: 2px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bath-slide {
+          transition: none;
+        }
+      }
     </style>
-  
+
     <!-- SEARCH ENGINE AND SOCIAL SHARING METADATA -->
-    <link rel="canonical" href="https://haney-code.github.io/hebuilds-llc/index.html" />
+    <link
+      rel="canonical"
+      href="https://haney-code.github.io/hebuilds-llc/index.html"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="HeBuilds LLC" />
-    <meta property="og:title" content="Cincinnati Basement &amp; Bathroom Remodeling | HeBuilds LLC" />
-    <meta property="og:description" content="HeBuilds LLC provides basement finishing and bathroom remodeling throughout Greater Cincinnati. Explore completed projects and request a free quote." />
-    <meta property="og:url" content="https://haney-code.github.io/hebuilds-llc/index.html" />
-    <meta property="og:image" content="https://haney-code.github.io/hebuilds-llc/assets/hero.png" />
+    <meta
+      property="og:title"
+      content="Cincinnati Bathroom Remodeling | HeBuilds LLC"
+    />
+    <meta
+      property="og:description"
+      content="HeBuilds LLC provides bathroom remodeling throughout Greater Cincinnati. Explore completed projects and request a free quote."
+    />
+    <meta
+      property="og:url"
+      content="https://haney-code.github.io/hebuilds-llc/index.html"
+    />
+    <meta
+      property="og:image"
+      content="https://haney-code.github.io/hebuilds-llc/assets/quality-bathroom/img_2457.jpg"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
-{
-      "@context": "https://schema.org",
-      "@type": "HomeAndConstructionBusiness",
-      "@id": "https://haney-code.github.io/hebuilds-llc/index.html#business",
-      "name": "HeBuilds LLC",
-      "url": "https://haney-code.github.io/hebuilds-llc/index.html",
-      "telephone": "+1-513-500-6096",
-      "email": "hebuildsllc@gmail.com",
-      "areaServed": {
-            "@type": "Place",
-            "name": "Greater Cincinnati"
-      },
-      "image": "https://haney-code.github.io/hebuilds-llc/assets/hero.png"
-}
+      {
+        "@context": "https://schema.org",
+        "@type": "HomeAndConstructionBusiness",
+        "@id": "https://haney-code.github.io/hebuilds-llc/index.html#business",
+        "name": "HeBuilds LLC",
+        "url": "https://haney-code.github.io/hebuilds-llc/index.html",
+        "telephone": "+1-513-500-6096",
+        "email": "hebuildsllc@gmail.com",
+        "areaServed": {
+          "@type": "Place",
+          "name": "Greater Cincinnati"
+        },
+        "image": "https://haney-code.github.io/hebuilds-llc/assets/quality-bathroom/img_2457.jpg"
+      }
     </script>
   </head>
 
@@ -281,7 +392,7 @@
               </span>
 
               <span class="nav__brand-tagline">
-                GREATER CINCINNATI REMODELING
+                GREATER CINCINNATI BATHROOM REMODELING
               </span>
             </span>
           </a>
@@ -297,20 +408,8 @@
               <a href="index.html#about" class="nav__link">About Us</a>
             </li>
 
-            <li class="nav__item nav__item--dropdown">
-              <a href="index.html#services" class="nav__link">
-                Services
-                <span class="dropdown__arrow"></span>
-              </a>
-
-              <ul class="dropdown__menu">
-                <li>
-                  <a href="basement.html">Basement Remodeling</a>
-                </li>
-                <li>
-                  <a href="bathroom.html">Bathroom Remodeling</a>
-                </li>
-              </ul>
+            <li class="nav__item">
+              <a href="#services" class="nav__link">Bathrooms</a>
             </li>
 
             <li class="nav__item">
@@ -380,19 +479,9 @@
             About Us
           </a>
 
-          <details class="mobile__dropdown">
-            <summary class="modal__link">Services</summary>
-
-            <div class="mobile__submenu">
-              <a href="basement.html" onclick="closeMenu()">
-                Basement Remodeling
-              </a>
-
-              <a href="bathroom.html" onclick="closeMenu()">
-                Bathroom Remodeling
-              </a>
-            </div>
-          </details>
+          <a href="#services" class="modal__link" onclick="closeMenu()"
+            >Bathrooms</a
+          >
 
           <a
             href="index.html#testimonials"
@@ -435,8 +524,8 @@
 
               <p class="hero__description">
                 HeBuilds LLC helps Greater Cincinnati homeowners bring their
-                remodeling visions to life with basement finishing, basement
-                remodeling, and full and half bathroom renovations.
+                remodeling visions to life with full and half bathroom
+                renovations.
               </p>
 
               <div class="hero__actions">
@@ -452,8 +541,8 @@
 
             <div class="hero__image">
               <img
-                src="assets/hero.png"
-                alt="Beautifully finished basement with comfortable seating and modern features"
+                src="assets/quality-bathroom/img_2457.jpg"
+                alt="Completed bathroom vanity and bathtub area"
                 fetchpriority="high"
               />
             </div>
@@ -477,9 +566,9 @@
 
               <p>
                 At HeBuilds LLC, we believe your home should reflect the way you
-                live. Whether you're finishing a basement, updating a bathroom,
-                or creating a more functional space, our goal is to deliver
-                workmanship you can appreciate for years to come.
+                live. Whether you're updating a full bathroom or improving a
+                half bath, our goal is to deliver workmanship you can appreciate
+                for years to come.
               </p>
 
               <p>
@@ -543,50 +632,124 @@
             <div class="section__heading">
               <p class="section__eyebrow">WHAT WE DO</p>
 
-              <h2>Our Remodeling Services</h2>
+              <h2>Our Bathroom Remodeling Services</h2>
 
               <p>
-                Explore our basement and bathroom remodeling services designed
-                to improve the comfort, functionality, and beauty of your home.
+                Explore our bathroom remodeling services designed to improve the
+                comfort, functionality, and beauty of your home.
               </p>
             </div>
 
             <div class="services__grid">
-              <!-- BASEMENT REMODELING -->
-
-              <article class="service__card">
-                <img
-                  src="assets/basement/IMG_9451.jpeg"
-                  alt="Finished basement remodeling project"
-                  loading="lazy"
-                />
-
-                <div class="service__card--content">
-                  <h3>Basement Remodeling</h3>
-
-                  <p>
-                    Turn your unfinished or outdated basement into a
-                    comfortable, functional living space. From family rooms and
-                    entertainment areas to additional living space, we help
-                    bring your basement ideas to life.
-                  </p>
-
-                  <div class="service__buttons">
-                    <a href="basement.html" class="button button--primary">
-                      Basement Gallery
-                    </a>
-                  </div>
-                </div>
-              </article>
-
               <!-- BATHROOM REMODELING -->
 
               <article class="service__card">
-                <img
-                  src="assets/full-bathroom/IMG_0015.jpeg"
-                  alt="Beautiful bathroom remodeling project"
-                  loading="lazy"
-                />
+                <div
+                  class="bath-slideshow"
+                  role="region"
+                  aria-label="Bathroom project slideshow"
+                >
+                  <div class="bath-slides">
+                    <img
+                      class="bath-slide is-active"
+                      src="assets/quality-bathroom/img_0018.jpeg"
+                      alt="Bathroom remodeling project photo 1"
+                      loading="lazy"
+                      aria-hidden="false"
+                    />
+                    <img
+                      class="bath-slide"
+                      src="assets/quality-bathroom/img_0304.jpeg"
+                      alt="Bathroom remodeling project photo 2"
+                      loading="lazy"
+                      aria-hidden="true"
+                    />
+                    <img
+                      class="bath-slide"
+                      src="assets/quality-bathroom/img_0305.jpeg"
+                      alt="Bathroom remodeling project photo 3"
+                      loading="lazy"
+                      aria-hidden="true"
+                    />
+                    <img
+                      class="bath-slide"
+                      src="assets/quality-bathroom/img_2457.jpg"
+                      alt="Bathroom remodeling project photo 4"
+                      loading="lazy"
+                      aria-hidden="true"
+                    />
+                    <img
+                      class="bath-slide"
+                      src="assets/quality-bathroom/img_2458.jpg"
+                      alt="Bathroom remodeling project photo 5"
+                      loading="lazy"
+                      aria-hidden="true"
+                    />
+                    <img
+                      class="bath-slide"
+                      src="assets/quality-bathroom/img_2460.jpg"
+                      alt="Bathroom remodeling project photo 6"
+                      loading="lazy"
+                      aria-hidden="true"
+                    />
+                    <img
+                      class="bath-slide"
+                      src="assets/quality-bathroom/img_2461.jpg"
+                      alt="Bathroom remodeling project photo 7"
+                      loading="lazy"
+                      aria-hidden="true"
+                    />
+                    <img
+                      class="bath-slide"
+                      src="assets/quality-bathroom/img_2462.JPG"
+                      alt="Bathroom remodeling project photo 8"
+                      loading="lazy"
+                      aria-hidden="true"
+                    />
+                    <img
+                      class="bath-slide"
+                      src="assets/quality-bathroom/img_2464.JPG"
+                      alt="Bathroom remodeling project photo 9"
+                      loading="lazy"
+                      aria-hidden="true"
+                    />
+                    <img
+                      class="bath-slide"
+                      src="assets/quality-bathroom/img_7267.jpeg"
+                      alt="Bathroom remodeling project photo 10"
+                      loading="lazy"
+                      aria-hidden="true"
+                    />
+                    <button
+                      type="button"
+                      class="bath-prev"
+                      aria-label="Previous photo"
+                    >
+                      &#10094;
+                    </button>
+                    <button
+                      type="button"
+                      class="bath-next"
+                      aria-label="Next photo"
+                    >
+                      &#10095;
+                    </button>
+                  </div>
+                  <div class="bath-controls">
+                    <button
+                      type="button"
+                      class="bath-toggle"
+                      aria-label="Pause slideshow"
+                    >
+                      Pause
+                    </button>
+                    <div
+                      class="bath-dots"
+                      role="group"
+                      aria-label="Choose photo"
+                    ></div>
+                  </div>
+                </div>
 
                 <div class="service__card--content">
                   <h3>Bathroom Remodeling</h3>
@@ -597,12 +760,6 @@
                     you're updating a full bathroom or improving a half bath, we
                     can help transform the space.
                   </p>
-
-                  <div class="service__buttons">
-                    <a href="bathroom.html" class="button button--primary">
-                      Bathroom Gallery
-                    </a>
-                  </div>
                 </div>
               </article>
             </div>
@@ -628,7 +785,15 @@
               </p>
             </div>
 
-            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: -20px 0 32px">
+            <div
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px;
+                margin: -20px 0 32px;
+              "
+            >
               <div
                 style="
                   display: inline-flex;
@@ -671,10 +836,19 @@
                   background: #182c49;
                 "
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36"
-                  viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                  aria-hidden="true" style="flex-shrink: 0">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="36"
+                  height="36"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  style="flex-shrink: 0"
+                >
                   <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
                   <path d="m9 12 2 2 4-4" />
                 </svg>
@@ -687,33 +861,6 @@
             </div>
 
             <div class="testimonials__grid">
-              <!-- ERICA Y. TESTIMONIAL -->
-
-              <article class="testimonial__card">
-                <div class="testimonial__stars" aria-label="Five stars">
-                  ★★★★★
-                </div>
-
-                <h3>Basement Remodel</h3>
-
-                <p class="testimonial__quote">
-                  "Efficient communication, friendly guys, neat work done, would recommend."
-                </p>
-
-                <div class="testimonial__customer">
-                  <div class="testimonial__avatar">EY</div>
-
-                  <div class="testimonial__customer-info">
-                    <h4>Erica Y.</h4>
-                    <p>Customer Review</p>
-                  </div>
-                </div>
-
-                <p class="testimonial__disclaimer">
-                  Thumbtack review — December 14, 2024
-                </p>
-              </article>
-
               <!-- LINDSEY B. TESTIMONIAL -->
 
               <article class="testimonial__card">
@@ -754,9 +901,9 @@
                 <h3>Bathroom Remodel</h3>
 
                 <p class="testimonial__quote">
-                  "Terry was easy to work with, very polite and mannerly. He
-                  did a fantastic job remodeling our bathroom. I would
-                  definitely hire him again. He's a great guy."
+                  "Terry was easy to work with, very polite and mannerly. He did
+                  a fantastic job remodeling our bathroom. I would definitely
+                  hire him again. He's a great guy."
                 </p>
 
                 <div class="testimonial__customer">
@@ -779,7 +926,7 @@
             <div class="testimonials__cta">
               <h3>Ready to Transform Your Home?</h3>
 
-              <p>Let's discuss your basement or bathroom remodeling project.</p>
+              <p>Let's discuss your bathroom remodeling project.</p>
 
               <div class="testimonials__contact">
                 <a
@@ -860,13 +1007,11 @@
               <h2>Let's Talk About Your Next Project</h2>
 
               <p>
-                Thinking about remodeling your basement or bathroom? Tell us a
-                little about your project and we'll look forward to discussing
-                your ideas.
+                Thinking about remodeling your bathroom? Tell us a little about
+                your project and we'll look forward to discussing your ideas.
               </p>
 
               <div class="quote__highlights">
-                <p>✓ Basement Remodeling</p>
                 <p>✓ Bathroom Remodeling</p>
                 <p>✓ Greater Cincinnati Area</p>
 
@@ -971,16 +1116,12 @@
 
                     <select id="service" name="Project Type" required>
                       <option value="">Select a service</option>
-                      <option value="Basement Remodeling">
-                        Basement Remodeling
+                      <option value="Full Bathroom Remodeling">
+                        Full Bathroom Remodeling
                       </option>
-                      <option value="Bathroom Remodeling">
-                        Bathroom Remodeling
+                      <option value="Half Bathroom Remodeling">
+                        Half Bathroom Remodeling
                       </option>
-                      <option value="Basement and Bathroom">
-                        Basement and Bathroom
-                      </option>
-                      <option value="Other">Other</option>
                     </select>
                   </div>
 
@@ -1064,8 +1205,8 @@
             </a>
 
             <p>
-              HeBuilds LLC provides basement and bathroom remodeling services
-              for homeowners throughout Greater Cincinnati.
+              HeBuilds LLC provides bathroom remodeling services for homeowners
+              throughout Greater Cincinnati.
             </p>
           </div>
 
@@ -1092,10 +1233,7 @@
 
             <ul class="footer__links">
               <li>
-                <a href="basement.html">Basement Remodeling</a>
-              </li>
-              <li>
-                <a href="bathroom.html">Bathroom Remodeling</a>
+                <a href="#services">Bathroom Remodeling</a>
               </li>
             </ul>
           </div>
@@ -1154,6 +1292,84 @@
           menuButton.setAttribute("aria-expanded", "false");
         }
       }
+    </script>
+
+    <script>
+      (() => {
+        const root = document.querySelector(".bath-slideshow");
+        const slides = [...root.querySelectorAll(".bath-slide")];
+        const dots = root.querySelector(".bath-dots");
+        const toggle = root.querySelector(".bath-toggle");
+        let current = 0,
+          timer,
+          hovering = false,
+          focused = false;
+        let playing = !window.matchMedia("(prefers-reduced-motion: reduce)")
+          .matches;
+        const buttons = slides.map((_, i) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "bath-dot";
+          button.setAttribute("aria-label", `Show photo ${i + 1}`);
+          button.addEventListener("click", () => {
+            show(i);
+            schedule();
+          });
+          dots.append(button);
+          return button;
+        });
+        function show(i) {
+          current = (i + slides.length) % slides.length;
+          slides.forEach((slide, n) => {
+            slide.classList.toggle("is-active", n === current);
+            slide.setAttribute("aria-hidden", String(n !== current));
+            buttons[n].setAttribute("aria-current", String(n === current));
+          });
+        }
+        function schedule() {
+          clearInterval(timer);
+          toggle.textContent = playing ? "Pause" : "Play";
+          toggle.setAttribute(
+            "aria-label",
+            playing ? "Pause slideshow" : "Play slideshow",
+          );
+          if (playing && !hovering && !focused && !document.hidden)
+            timer = setInterval(() => show(current + 1), 4000);
+        }
+        root.querySelector(".bath-prev").addEventListener("click", () => {
+          show(current - 1);
+          schedule();
+        });
+        root.querySelector(".bath-next").addEventListener("click", () => {
+          show(current + 1);
+          schedule();
+        });
+        toggle.addEventListener("click", () => {
+          playing = !playing;
+          schedule();
+        });
+        root.addEventListener("mouseenter", () => {
+          hovering = true;
+          schedule();
+        });
+        root.addEventListener("mouseleave", () => {
+          hovering = false;
+          schedule();
+        });
+        root.addEventListener("focusin", () => {
+          focused = true;
+          schedule();
+        });
+        root.addEventListener("focusout", (e) => {
+          if (!root.contains(e.relatedTarget)) {
+            focused = false;
+            schedule();
+          }
+        });
+        document.addEventListener("visibilitychange", schedule);
+        show(0);
+        schedule();
+      })();
     </script>
   </body>
 </html>
