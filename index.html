@@ -68,7 +68,7 @@
           align-items: center;
           justify-content: flex-end;
           flex-wrap: nowrap;
-          gap: 24px;
+          gap: clamp(10px, 1.3vw, 20px);
           margin: 0;
           padding: 0;
           list-style: none;
@@ -207,20 +207,24 @@
       }
 
       /* Bathroom services slideshow */
-      .bath-slideshow { width: 100%; max-width: 360px; margin: 0 auto; }
-      .bath-slides { position: relative; aspect-ratio: 3 / 4; max-height: 420px; overflow: hidden; background: #182c49; border-radius: 8px; }
-      .bath-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .65s ease; }
-      .bath-slide.is-active { opacity: 1; }
-      .bath-prev, .bath-next { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,.65); color: white; border: 0; border-radius: 50%; width: 42px; height: 42px; cursor: pointer; z-index: 2; }
-      .bath-prev { left: 10px; } .bath-next { right: 10px; }
-      .bath-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 12px 6px; }
-      .bath-toggle { background: #182c49; color: white; border: 0; border-radius: 4px; padding: 8px 12px; cursor: pointer; }
-      .bath-dots { display: flex; flex-wrap: wrap; justify-content: center; }
-      .bath-dot { width: 24px; height: 24px; display: grid; place-items: center; border: 0; background: transparent; cursor: pointer; }
-      .bath-dot::after { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #9ca3af; }
-      .bath-dot[aria-current="true"]::after { background: #182c49; }
-      .bath-slideshow button:focus-visible { outline: 2px solid #3478bd; outline-offset: 2px; }
-      @media (prefers-reduced-motion: reduce) { .bath-slide { transition: none; } }
+      .compare-slideshow { width: 100%; max-width: 900px; margin: 0 auto; }
+      .compare-slides { position: relative; aspect-ratio: 3 / 2; max-height: 540px; overflow: hidden; background: #182c49; border-radius: 8px; }
+      .compare-slide { position: absolute; inset: 0; width: 100%; height: 100%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; opacity: 0; transition: opacity .65s ease; pointer-events: none; }
+      .compare-slide.is-active { opacity: 1; pointer-events: auto; }
+      .compare-slide figure { margin: 0; min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0,1fr) auto; }
+      .compare-slide img { display: block; width: 100%; height: 100%; object-fit: contain; background: #f4f5f7; }
+      .compare-slide figcaption { color: #475569; background: #f8fafc; text-align: center; font-size: clamp(11px, 1.5vw, 13px); padding: 5px 3px; font-weight: 500; }
+      #services .services__grid { grid-template-columns: minmax(0, 900px); }
+      .compare-prev, .compare-next { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,.65); color: white; border: 0; border-radius: 50%; width: 42px; height: 42px; cursor: pointer; z-index: 2; }
+      .compare-prev { left: 10px; } .compare-next { right: 10px; }
+      .compare-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 12px 6px; }
+      .compare-toggle { background: #182c49; color: white; border: 0; border-radius: 4px; padding: 8px 12px; cursor: pointer; }
+      .compare-dots { display: flex; flex-wrap: wrap; justify-content: center; }
+      .compare-dot { width: 24px; height: 24px; display: grid; place-items: center; border: 0; background: transparent; cursor: pointer; }
+      .compare-dot::after { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #9ca3af; }
+      .compare-dot[aria-current="true"]::after { background: #182c49; }
+      .compare-slideshow button:focus-visible { outline: 2px solid #3478bd; outline-offset: 2px; }
+      @media (prefers-reduced-motion: reduce) { .compare-slide { transition: none; } }
     </style>
   
     <!-- SEARCH ENGINE AND SOCIAL SHARING METADATA -->
@@ -359,6 +363,10 @@
             </li>
 
             <li class="nav__item">
+              <a href="bathroom.html" class="nav__link">Gallery</a>
+            </li>
+
+            <li class="nav__item">
               <a href="#testimonials" class="nav__link">
                 Testimonials
               </a>
@@ -426,6 +434,8 @@
           </a>
 
           <a href="#services" class="modal__link" onclick="closeMenu()">Bathrooms</a>
+
+          <a href="bathroom.html" class="modal__link" onclick="closeMenu()">Gallery</a>
 
           <a
             href="#testimonials"
@@ -588,24 +598,58 @@
               <!-- BATHROOM REMODELING -->
 
               <article class="service__card">
-                <div class="bath-slideshow" role="region" aria-label="Bathroom project slideshow">
-                  <div class="bath-slides">
-                    <img class="bath-slide is-active" src="assets/quality-bathroom/img_0018.jpeg" alt="Bathroom remodeling project photo 1" loading="lazy" aria-hidden="false" />
-                    <img class="bath-slide" src="assets/quality-bathroom/img_0304.jpeg" alt="Bathroom remodeling project photo 2" loading="lazy" aria-hidden="true" />
-                    <img class="bath-slide" src="assets/quality-bathroom/img_0305.jpeg" alt="Bathroom remodeling project photo 3" loading="lazy" aria-hidden="true" />
-                    <img class="bath-slide" src="assets/quality-bathroom/img_2457.jpg" alt="Bathroom remodeling project photo 4" loading="lazy" aria-hidden="true" />
-                    <img class="bath-slide" src="assets/quality-bathroom/img_2458.jpg" alt="Bathroom remodeling project photo 5" loading="lazy" aria-hidden="true" />
-                    <img class="bath-slide" src="assets/quality-bathroom/img_2460.jpg" alt="Bathroom remodeling project photo 6" loading="lazy" aria-hidden="true" />
-                    <img class="bath-slide" src="assets/quality-bathroom/img_2461.jpg" alt="Bathroom remodeling project photo 7" loading="lazy" aria-hidden="true" />
-                    <img class="bath-slide" src="assets/quality-bathroom/img_2462.JPG" alt="Bathroom remodeling project photo 8" loading="lazy" aria-hidden="true" />
-                    <img class="bath-slide" src="assets/quality-bathroom/img_2464.JPG" alt="Bathroom remodeling project photo 9" loading="lazy" aria-hidden="true" />
-                    <img class="bath-slide" src="assets/quality-bathroom/img_7267.jpeg" alt="Bathroom remodeling project photo 10" loading="lazy" aria-hidden="true" />
-                    <button type="button" class="bath-prev" aria-label="Previous photo">&#10094;</button>
-                    <button type="button" class="bath-next" aria-label="Next photo">&#10095;</button>
+                <div class="compare-slideshow" role="region" aria-label="Bathroom project slideshow">
+                  <div class="compare-slides">
+                    <div class="compare-slide is-active" aria-hidden="false">
+                      <figure><img src="assets/quality-bathroom/img_2462.JPG" alt="Before Remodeling — comparison 1" loading="lazy" /><figcaption>Before</figcaption></figure>
+                      <figure><img src="assets/quality-bathroom/img_2457.jpg" alt="After Remodeling — comparison 1" loading="lazy" /><figcaption>After</figcaption></figure>
+                    </div>
+                    <div class="compare-slide" aria-hidden="true">
+                      <figure><img src="assets/quality-bathroom/img_2464.JPG" alt="Before Remodeling — comparison 2" loading="lazy" /><figcaption>Before</figcaption></figure>
+                      <figure><img src="assets/quality-bathroom/img_2458.jpg" alt="After Remodeling — comparison 2" loading="lazy" /><figcaption>After</figcaption></figure>
+                    </div>
+                    <div class="compare-slide" aria-hidden="true">
+                      <figure><img src="assets/full-bathroom/IMG_0151.JPG" alt="Before Remodeling — comparison 3" loading="lazy" /><figcaption>Before</figcaption></figure>
+                      <figure><img src="assets/full-bathroom/IMG_0015.jpeg" alt="After Remodeling — comparison 3" loading="lazy" /><figcaption>After</figcaption></figure>
+                    </div>
+                    <div class="compare-slide" aria-hidden="true">
+                      <figure><img src="assets/full-bathroom/IMG_0152.JPG" alt="Before Remodeling — comparison 4" loading="lazy" /><figcaption>Before</figcaption></figure>
+                      <figure><img src="assets/full-bathroom/IMG_0016.jpeg" alt="After Remodeling — comparison 4" loading="lazy" /><figcaption>After</figcaption></figure>
+                    </div>
+                    <div class="compare-slide" aria-hidden="true">
+                      <figure><img src="assets/full-bathroom/IMG_0155.JPG" alt="Before Remodeling — comparison 5" loading="lazy" /><figcaption>Before</figcaption></figure>
+                      <figure><img src="assets/full-bathroom/IMG_0021.jpeg" alt="After Remodeling — comparison 5" loading="lazy" /><figcaption>After</figcaption></figure>
+                    </div>
+                    <div class="compare-slide" aria-hidden="true">
+                      <figure><img src="assets/full-bathroom/IMG_0156.JPG" alt="Before Remodeling — comparison 6" loading="lazy" /><figcaption>Before</figcaption></figure>
+                      <figure><img src="assets/full-bathroom/IMG_0022.jpeg" alt="After Remodeling — comparison 6" loading="lazy" /><figcaption>After</figcaption></figure>
+                    </div>
+                    <div class="compare-slide" aria-hidden="true">
+                      <figure><img src="assets/full-bathroom/IMG_2656.PNG" alt="Before Remodeling — comparison 7" loading="lazy" /><figcaption>Before</figcaption></figure>
+                      <figure><img src="assets/full-bathroom/IMG_2664.PNG" alt="After Remodeling — comparison 7" loading="lazy" /><figcaption>After</figcaption></figure>
+                    </div>
+                    <div class="compare-slide" aria-hidden="true">
+                      <figure><img src="assets/full-bathroom/IMG_2658.PNG" alt="Before Remodeling — comparison 8" loading="lazy" /><figcaption>Before</figcaption></figure>
+                      <figure><img src="assets/full-bathroom/IMG_2663.PNG" alt="After Remodeling — comparison 8" loading="lazy" /><figcaption>After</figcaption></figure>
+                    </div>
+                    <div class="compare-slide" aria-hidden="true">
+                      <figure><img src="assets/half-bathroom/half-bath-5.JPG" alt="Before Remodeling — comparison 9" loading="lazy" /><figcaption>Before</figcaption></figure>
+                      <figure><img src="assets/half-bathroom/half-bath-4.jpeg" alt="After Remodeling — comparison 9" loading="lazy" /><figcaption>After</figcaption></figure>
+                    </div>
+                    <div class="compare-slide" aria-hidden="true">
+                      <figure><img src="assets/half-bathroom/half-bath-6.JPG" alt="Before Remodeling — comparison 10" loading="lazy" /><figcaption>Before</figcaption></figure>
+                      <figure><img src="assets/half-bathroom/half-bath-1.jpeg" alt="After Remodeling — comparison 10" loading="lazy" /><figcaption>After</figcaption></figure>
+                    </div>
+                    <div class="compare-slide" aria-hidden="true">
+                      <figure><img src="assets/half-bathroom/half-bath-before-1.JPG" alt="Before Remodeling — comparison 11" loading="lazy" /><figcaption>Before</figcaption></figure>
+                      <figure><img src="assets/half-bathroom/half-bath-3.jpeg" alt="After Remodeling — comparison 11" loading="lazy" /><figcaption>After</figcaption></figure>
+                    </div>
+                    <button type="button" class="compare-prev" aria-label="Previous photo">&#10094;</button>
+                    <button type="button" class="compare-next" aria-label="Next photo">&#10095;</button>
                   </div>
-                  <div class="bath-controls">
-                    <button type="button" class="bath-toggle" aria-label="Pause slideshow">Pause</button>
-                    <div class="bath-dots" role="group" aria-label="Choose photo"></div>
+                  <div class="compare-controls">
+                    <button type="button" class="compare-toggle" aria-label="Pause slideshow">Pause</button>
+                    <div class="compare-dots" role="group" aria-label="Choose photo"></div>
                   </div>
                 </div>
 
@@ -1084,6 +1128,7 @@
               <li><a href="./">Home</a></li>
               <li><a href="#about">About Us</a></li>
               <li><a href="#services">Services</a></li>
+              <li><a href="bathroom.html">Gallery</a></li>
               <li>
                 <a href="#testimonials">Testimonials</a>
               </li>
@@ -1148,5 +1193,34 @@
     <!-- ========================================
        MOBILE MENU JAVASCRIPT
     ======================================== -->
+  <script>
+    (() => {
+      const root = document.querySelector('.compare-slideshow');
+      if (!root) return;
+      const slides = [...root.querySelectorAll('.compare-slide')];
+      const toggle = root.querySelector('.compare-toggle');
+      const dots = root.querySelector('.compare-dots');
+      let current = 0, timer, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const buttons = slides.map((_, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'compare-dot';
+        b.setAttribute('aria-label', `Show comparison ${i + 1}`);
+        b.addEventListener('click', () => { show(i); restart(); }); dots.append(b); return b;
+      });
+      function show(i) {
+        current = (i + slides.length) % slides.length;
+        slides.forEach((slide, n) => { slide.classList.toggle('is-active', n === current); slide.setAttribute('aria-hidden', String(n !== current)); buttons[n].setAttribute('aria-current', String(n === current)); });
+      }
+      function restart() {
+        clearInterval(timer);
+        toggle.textContent = playing ? 'Pause' : 'Play';
+        toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+        if (playing) timer = setInterval(() => show(current + 1), 5000);
+      }
+      root.querySelector('.compare-prev').addEventListener('click', () => { show(current - 1); restart(); });
+      root.querySelector('.compare-next').addEventListener('click', () => { show(current + 1); restart(); });
+      toggle.addEventListener('click', () => { playing = !playing; restart(); });
+      show(0); restart();
+    })();
+    </script>
   </body>
 </html>
