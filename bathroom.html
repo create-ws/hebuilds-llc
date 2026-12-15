@@ -1,1159 +1,1127 @@
-
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Explore full and half bathroom remodeling projects by HeBuilds LLC in Greater Cincinnati. Request a free quote for your bathroom renovation." />
-  <title>Bathroom Remodeling in Cincinnati | HeBuilds LLC</title>
-  <link rel="stylesheet" href="style.css" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <style>
-    /* BATHROOM PAGE */
-    .fullbath-page {
-      background-color: #f5f7fa;
-      color: #182c49;
-    }
+    <meta
+      name="description"
+      content="HeBuilds LLC specializes in full and half bathroom remodeling in Butler, Clermont, Hamilton and Warren counties, Ohio. Request a free quote."
+    />
 
-    /* TOP INFORMATION BAR */
-    .fullbath-topbar {
-      background-color: #182c49;
-      color: #ffffff;
-      padding: 12px 24px;
-    }
+    <title>Bathroom Remodeling in Greater Cincinnati | HeBuilds LLC</title>
 
-    .fullbath-topbar__inner {
-      width: 100%;
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
+    <link rel="stylesheet" href="style.css" />
 
-    .fullbath-topbar p {
-      margin: 0;
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 500;
-    }
+    <style>
+      /* TOP BAR CONTACT INFORMATION */
 
-    .fullbath-topbar a {
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 500;
-      text-decoration: none;
-    }
-
-    .fullbath-topbar__contact {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 8px 24px;
-    }
-
-    .fullbath-topbar__contact a {
-      white-space: nowrap;
-    }
-
-    @media (max-width: 768px) {
-      .fullbath-topbar p,
-      .fullbath-topbar a {
-        font-size: 11px;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .fullbath-topbar p,
-      .fullbath-topbar a {
-        font-size: 10px;
-      }
-
-      .fullbath-topbar__contact {
-        justify-content: center;
-      }
-    }
-
-    /* HEADER AND NAVIGATION */
-    .fullbath-header {
-      background-color: #ffffff;
-      border-bottom: 1px solid #e4e8ee;
-      position: relative;
-      z-index: 100;
-    }
-
-    .fullbath-nav {
-      width: 100%;
-      max-width: none;
-      min-height: 94px;
-      margin: 0 auto;
-      padding: 16px 32px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 24px;
-      box-sizing: border-box;
-    }
-
-    .fullbath-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-      text-decoration: none;
-      color: #182c49;
-    }
-
-    .fullbath-logo img {
-      display: block;
-      width: 105px;
-      height: auto;
-    }
-
-    .fullbath-logo span {
-      font-size: 21px;
-      font-weight: 800;
-    }
-
-    .fullbath-nav__links {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 24px;
-      list-style: none;
-      margin: 0 0 0 auto;
-      padding: 0;
-    }
-
-    .fullbath-nav__links a {
-      color: #182c49;
-      font-size: 17px;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: color 200ms ease;
-    }
-
-    .fullbath-nav__links a:hover {
-      color: #718096;
-    }
-
-    .fullbath-nav__dropdown {
-      position: relative;
-    }
-
-    .fullbath-nav__dropdown-menu {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: -15px;
-      min-width: 235px;
-      margin: 0;
-      padding: 12px 0;
-      list-style: none;
-      background-color: #ffffff;
-      border: 1px solid #e4e8ee;
-      border-radius: 8px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-      z-index: 200;
-    }
-
-    .fullbath-nav__links .fullbath-nav__dropdown-menu a {
-      display: block;
-      padding: 12px 18px;
-      font-size: 13px;
-    }
-
-    .fullbath-nav__dropdown:hover .fullbath-nav__dropdown-menu,
-    .fullbath-nav__dropdown:focus-within .fullbath-nav__dropdown-menu {
-      display: block;
-    }
-
-    .fullbath-nav__quote {
-      display: inline-block;
-      padding: 13px 20px;
-      background-color: #243e63;
-      color: #ffffff;
-      border-radius: 6px;
-      text-decoration: none;
-      font-size: 17px;
-      font-weight: 700;
-      white-space: nowrap;
-      transition: background-color 200ms ease;
-    }
-
-    .fullbath-nav__quote:hover {
-      background-color: #405a7d;
-    }
-
-    .fullbath-menu-button {
-      display: none;
-      background: transparent;
-      border: none;
-      color: #182c49;
-      font-size: 30px;
-      cursor: pointer;
-    }
-
-    /* MOBILE NAVIGATION */
-    .fullbath-mobile-menu {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100vh;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 100px 24px 40px;
-      background-color: #ffffff;
-      overflow-y: auto;
-      z-index: 1000;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateX(-100%);
-      transition: transform 350ms ease, opacity 300ms ease, visibility 350ms ease;
-    }
-
-    .fullbath-mobile-menu.is-open {
-      opacity: 1;
-      transform: translateX(0);
-      visibility: visible;
-    }
-
-    .fullbath-mobile-menu__close {
-      position: absolute;
-      z-index: 1002;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      top: 56px;
-      right: 20px;
-      background: transparent;
-      border: none;
-      color: #182c49;
-      font-size: 38px;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .fullbath-mobile-menu__links {
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-      align-items: center;
-      text-align: center;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .fullbath-mobile-menu__links a {
-      color: #182c49;
-      font-size: 17px;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .fullbath-mobile-menu__label {
-      margin-top: 10px;
-      color: #718096;
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .fullbath-mobile-menu__quote {
-      display: block;
-      padding: 14px 18px;
-      background-color: #243e63;
-      color: #ffffff !important;
-      text-align: center;
-      border-radius: 6px;
-    }
-
-    .fullbath-menu-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background-color: rgba(0, 0, 0, 0.5);
-      z-index: 999;
-    }
-
-    .fullbath-menu-overlay.is-open {
-      display: none;
-    }
-
-    /* GALLERY HERO */
-    .fullbath-hero {
-      background: linear-gradient(135deg, #182c49 0%, #304d73 100%);
-      padding: 90px 24px;
-      color: #ffffff;
-      text-align: center;
-    }
-
-    .fullbath-hero__inner {
-      max-width: 850px;
-      margin: 0 auto;
-    }
-
-    .fullbath-hero__eyebrow {
-      display: block;
-      margin-bottom: 18px;
-      color: #cbd5e1;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .fullbath-hero h1 {
-      margin: 0 0 24px;
-      color: #ffffff;
-      font-size: clamp(34px, 5vw, 56px);
-      line-height: 1.15;
-    }
-
-    .fullbath-hero p {
-      max-width: 720px;
-      margin: 0 auto;
-      color: #e2e8f0;
-      font-size: 17px;
-      line-height: 1.8;
-    }
-
-    /* GALLERY CATEGORY LINKS */
-    .fullbath-gallery-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      padding: 26px 24px;
-      background-color: #ffffff;
-      border-bottom: 1px solid #e1e6ed;
-    }
-
-    .fullbath-gallery-links a {
-      display: inline-block;
-      padding: 12px 20px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      color: #182c49;
-      background-color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: all 200ms ease;
-    }
-
-    .fullbath-gallery-links a:hover,
-    .fullbath-gallery-links a.active {
-      background-color: #243e63;
-      border-color: #243e63;
-      color: #ffffff;
-    }
-
-    /* PHOTO GALLERY */
-    .fullbath-section {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 75px 32px 90px;
-    }
-
-    .fullbath-section__heading {
-      max-width: 850px;
-      margin: 0 auto 42px;
-      text-align: center;
-    }
-
-    .fullbath-section__heading h2 {
-      margin-bottom: 18px;
-      color: #182c49;
-      font-size: clamp(30px, 4vw, 40px);
-    }
-
-    .fullbath-section__heading p {
-      color: #596579;
-      font-size: 16px;
-      line-height: 1.8;
-    }
-
-    .fullbath-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 25px;
-    }
-
-    .fullbath-photo {
-      margin: 0;
-      overflow: hidden;
-      background-color: #ffffff;
-      border-radius: 10px;
-      box-shadow: 0 6px 24px rgba(24, 44, 73, 0.09);
-      transition: transform 300ms ease, box-shadow 300ms ease;
-    }
-
-    .fullbath-photo:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 32px rgba(24, 44, 73, 0.16);
-    }
-
-    .fullbath-photo a {
-      display: block;
-      overflow: hidden;
-      text-decoration: none;
-    }
-
-    .fullbath-photo img {
-      display: block;
-      width: 100%;
-      height: 320px;
-      object-fit: cover;
-      transition: transform 300ms ease;
-    }
-
-    .fullbath-photo:hover img {
-      transform: scale(1.035);
-    }
-
-    .fullbath-photo figcaption {
-      padding: 19px 18px;
-      color: #182c49;
-      font-size: 15px;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .fullbath-photo figcaption span {
-      display: none;
-    }
-
-    /* QUOTE SECTION */
-    .fullbath-cta {
-      padding: 85px 24px;
-      background-color: #182c49;
-      color: #ffffff;
-      text-align: center;
-    }
-
-    .fullbath-cta__inner {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    .fullbath-cta h2 {
-      margin-bottom: 20px;
-      color: #ffffff;
-      font-size: clamp(28px, 4vw, 42px);
-    }
-
-    .fullbath-cta p {
-      margin-bottom: 30px;
-      color: #e2e8f0;
-      font-size: 16px;
-      line-height: 1.8;
-    }
-
-    .fullbath-cta__button {
-      display: inline-block;
-      padding: 16px 32px;
-      border-radius: 6px;
-      background-color: #ffffff;
-      color: #182c49;
-      font-weight: 800;
-      text-decoration: none;
-      transition: background-color 200ms ease;
-    }
-
-    .fullbath-cta__button:hover {
-      background-color: #e2e8f0;
-    }
-
-    /* FOOTER */
-    .fullbath-footer {
-      background-color: #101f35;
-      color: #ffffff;
-      padding: 65px 32px 25px;
-    }
-
-    .fullbath-footer__inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 1fr;
-      gap: 45px;
-    }
-
-    .fullbath-footer__logo {
-      display: block;
-      width: 135px;
-      height: auto;
-      margin-bottom: 20px;
-    }
-
-    .fullbath-footer__brand p {
-      max-width: 300px;
-      color: #cbd5e1;
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .fullbath-footer h3 {
-      margin-bottom: 22px;
-      color: #ffffff;
-      font-size: 16px;
-    }
-
-    .fullbath-footer ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .fullbath-footer li {
-      margin-bottom: 13px;
-    }
-
-    .fullbath-footer a {
-      color: #cbd5e1;
-      font-size: 14px;
-      line-height: 1.6;
-      text-decoration: none;
-    }
-
-    .fullbath-footer a:hover {
-      color: #ffffff;
-    }
-
-    .fullbath-footer__bottom {
-      max-width: 1280px;
-      margin: 45px auto 0;
-      padding-top: 24px;
-      border-top: 1px solid #34455e;
-      color: #cbd5e1;
-      font-size: 13px;
-      text-align: center;
-    }
-
-    /* DESKTOP NAVIGATION FONT SIZES */
-    @media (min-width: 1281px) and (max-width: 1400px) {
-      .fullbath-nav__links a,
-      .fullbath-nav__quote {
-        font-size: 15px;
-      }
-    }
-
-    @media (min-width: 1025px) and (max-width: 1280px) {
-      .fullbath-nav__links a,
-      .fullbath-nav__quote {
-        font-size: 14px;
-      }
-    }
-
-    /* TABLET RESPONSIVE */
-    @media (max-width: 1024px) {
-      .fullbath-nav__links,
-      .fullbath-nav__quote {
-        display: none;
-      }
-
-      .fullbath-menu-button {
-        display: block;
-        margin-left: auto;
-      }
-
-      .fullbath-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .fullbath-footer__inner {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    /* MOBILE RESPONSIVE */
-    @media (max-width: 640px) {
-      .fullbath-topbar__inner {
-        flex-direction: column;
-        text-align: center;
-        gap: 6px;
-      }
-
-      .fullbath-nav {
-        min-height: 76px;
-        padding: 12px 20px;
-      }
-
-      .fullbath-logo img {
-        width: 80px;
-      }
-
-      .fullbath-logo span {
-        font-size: 17px;
-      }
-
-      .fullbath-hero {
-        padding: 65px 22px;
-      }
-
-      .fullbath-hero p {
-        font-size: 15px;
-      }
-
-      .fullbath-gallery-links {
-        flex-direction: column;
-      }
-
-      .fullbath-gallery-links a {
-        text-align: center;
-      }
-
-      .fullbath-section {
-        padding: 60px 20px 75px;
-      }
-
-      .fullbath-grid {
-        grid-template-columns: 1fr;
+      .topbar__contact {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
         gap: 24px;
+        flex-wrap: wrap;
+        margin-right: -32px;
       }
 
-      .fullbath-photo img {
-        height: 340px;
+      .topbar__contact a {
+        color: inherit;
+        text-decoration: none;
+        white-space: nowrap;
       }
 
-      .fullbath-cta {
-        padding: 70px 22px;
+      .topbar__contact a:hover {
+        text-decoration: underline;
       }
 
-      .fullbath-footer {
-        padding: 55px 24px 25px;
+      @media (max-width: 640px) {
+        .topbar__contact {
+          justify-content: center;
+          gap: 8px 18px;
+          margin-right: 0;
+        }
       }
 
-      .fullbath-footer__inner {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-    }
+      /* ========================================
+         CONSISTENT DESKTOP NAVIGATION
+         Full-width positioning with 32px padding.
+         Font sizes follow index.html.
+      ======================================== */
 
-    /* FOOTER QUOTE BUTTON — ALL SCREEN SIZES */
-    .fullbath-footer a.fullbath-footer__quote {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: fit-content;
-      max-width: 100%;
-      padding: 13px 18px;
-      background: #243e63;
-      border: 2px solid #9fb0c6;
-      border-radius: 6px;
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.4;
-      text-align: center;
-    }
+      @media (min-width: 1101px) {
+        nav.navbar .nav__row {
+          width: 100%;
+          max-width: none;
+          min-height: 94px;
+          margin: 0 auto;
+          padding: 16px 32px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 24px;
+          box-sizing: border-box;
+        }
 
-    .fullbath-footer a.fullbath-footer__quote:hover {
-      background: #405a7d;
-      border-color: #ffffff;
-    }
+        nav.navbar .nav__link--list {
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          flex-wrap: nowrap;
+          gap: 24px;
+          margin: 0;
+          padding: 0;
+          list-style: none;
+        }
 
-    .fullbath-footer__tablet-quote {
-      display: none;
-    }
+        nav.navbar .nav__link,
+        nav.navbar .nav__quote {
+          font-size: 17px;
+          white-space: nowrap;
+        }
 
-    /* TABLET FOOTER — TWO COLUMNS WITH QUOTE CENTERED BELOW */
-    @media (min-width: 641px) and (max-width: 1024px) {
-      .fullbath-footer__brand {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-      }
-
-      .fullbath-footer__brand p {
-        text-align: center;
+        nav.navbar .btn__menu {
+          display: none;
+        }
       }
 
-      .fullbath-footer__inner > div:nth-child(2),
-      .fullbath-footer__inner > div:nth-child(4) {
-        position: relative;
-        left: 16px;
+      @media (min-width: 1281px) and (max-width: 1400px) {
+        nav.navbar .nav__link,
+        nav.navbar .nav__quote {
+          font-size: 15px;
+        }
       }
 
-      .fullbath-footer__contact .fullbath-footer__quote {
-        display: none !important;
+      @media (min-width: 1101px) and (max-width: 1280px) {
+        nav.navbar .nav__link,
+        nav.navbar .nav__quote {
+          font-size: 14px;
+        }
       }
 
-      .fullbath-footer__tablet-quote {
-        display: flex;
-        justify-content: center;
-        margin: 34px auto 0;
-      }
-    }
+      @media (max-width: 1100px) {
+        nav.navbar .nav__link--list {
+          display: none;
+        }
 
-    /* MOBILE FOOTER — BRAND CENTERED, CONTACT AND QUOTE SIDE BY SIDE */
-    @media (max-width: 640px) {
-      .fullbath-footer__inner {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 32px 18px;
+        nav.navbar .btn__menu {
+          display: flex;
+        }
       }
 
-      .fullbath-footer__brand {
-        grid-column: 1 / -1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
+      /* TABLET AND MOBILE HERO: heading, image, description, then two buttons. */
+      @media (max-width: 1024px) {
+        .hero .hero__row {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .hero .hero__content {
+          display: contents;
+        }
+
+        .hero .hero__identity {
+          order: 1;
+          width: 100%;
+          text-align: center;
+        }
+
+        .hero .hero__image {
+          order: 2;
+          width: 100%;
+        }
+
+        .hero .hero__description {
+          order: 3;
+          width: 100%;
+          text-align: center;
+        }
+
+        .hero .hero__actions {
+          order: 4;
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          gap: 10px;
+          width: 100%;
+          align-items: stretch;
+        }
+
+        .hero .hero__actions .button {
+          width: 100%;
+          min-width: 0;
+          height: 100%;
+          box-sizing: border-box;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 12px 8px;
+          font-size: 12px;
+          line-height: 1.35;
+          text-align: center;
+          white-space: normal;
+        }
       }
 
-      .fullbath-footer__brand p {
-        text-align: center;
+      /* Give the two hero buttons comfortable sizing on tablets. */
+      @media (min-width: 641px) and (max-width: 1024px) {
+        .hero .hero__actions .button {
+          padding: 14px 18px;
+          font-size: 15px;
+        }
       }
 
-      .fullbath-footer__contact {
-        grid-column: 1 / -1;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 0 18px;
-        align-items: start;
+      /* On tablets and phones, place the About headings above the photos,
+         followed by the original About paragraphs. Desktop is unchanged. */
+      @media (max-width: 1024px) {
+        .about__row {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .about__content {
+          display: contents;
+        }
+
+        .about__subtitle,
+        .about__title {
+          order: 0;
+          width: 100%;
+          max-width: 800px;
+          text-align: center;
+        }
+
+        .about__title {
+          margin-bottom: 0;
+        }
+
+        .about__media {
+          order: 1;
+        }
+
+        .about__content > p:not(.about__subtitle) {
+          order: 2;
+          width: 100%;
+          max-width: 800px;
+        }
       }
 
-      .fullbath-footer__contact h3,
-      .fullbath-footer__contact ul {
-        grid-column: 1;
-      }
-
-      .fullbath-footer__contact .fullbath-footer__quote {
-        grid-column: 2;
-        grid-row: 1 / span 2;
-        justify-self: center;
-        align-self: start;
-        white-space: normal;
-        margin-top: 0;
-      }
-    }
-
-  </style>
-
+      /* Bathroom services slideshow */
+      .bath-slideshow { width: 100%; max-width: 360px; margin: 0 auto; }
+      .bath-slides { position: relative; aspect-ratio: 3 / 4; max-height: 420px; overflow: hidden; background: #182c49; border-radius: 8px; }
+      .bath-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .65s ease; }
+      .bath-slide.is-active { opacity: 1; }
+      .bath-prev, .bath-next { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,.65); color: white; border: 0; border-radius: 50%; width: 42px; height: 42px; cursor: pointer; z-index: 2; }
+      .bath-prev { left: 10px; } .bath-next { right: 10px; }
+      .bath-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 12px 6px; }
+      .bath-toggle { background: #182c49; color: white; border: 0; border-radius: 4px; padding: 8px 12px; cursor: pointer; }
+      .bath-dots { display: flex; flex-wrap: wrap; justify-content: center; }
+      .bath-dot { width: 24px; height: 24px; display: grid; place-items: center; border: 0; background: transparent; cursor: pointer; }
+      .bath-dot::after { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #9ca3af; }
+      .bath-dot[aria-current="true"]::after { background: #182c49; }
+      .bath-slideshow button:focus-visible { outline: 2px solid #3478bd; outline-offset: 2px; }
+      @media (prefers-reduced-motion: reduce) { .bath-slide { transition: none; } }
+    </style>
+  
     <!-- SEARCH ENGINE AND SOCIAL SHARING METADATA -->
-    <link rel="canonical" href="https://haney-code.github.io/hebuilds-llc/bathroom.html" />
+    <link rel="canonical" href="https://haney-code.github.io/hebuilds-llc/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="HeBuilds LLC" />
-    <meta property="og:title" content="Bathroom Remodeling in Cincinnati | HeBuilds LLC" />
-    <meta property="og:description" content="Explore full and half bathroom remodeling projects by HeBuilds LLC in Greater Cincinnati. Request a free quote for your bathroom renovation." />
-    <meta property="og:url" content="https://haney-code.github.io/hebuilds-llc/bathroom.html" />
-    <meta property="og:image" content="https://haney-code.github.io/hebuilds-llc/assets/full-bathroom/IMG_0015.jpeg" />
+    <meta property="og:title" content="Bathroom Remodeling in Greater Cincinnati | HeBuilds LLC" />
+    <meta property="og:description" content="HeBuilds LLC specializes in full and half bathroom remodeling in Butler, Clermont, Hamilton and Warren counties, Ohio. Request a free quote." />
+    <meta property="og:url" content="https://haney-code.github.io/hebuilds-llc/" />
+    <meta property="og:image" content="https://haney-code.github.io/hebuilds-llc/assets/quality-bathroom/img_2457.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
 {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Bathroom Remodeling",
-      "url": "https://haney-code.github.io/hebuilds-llc/bathroom.html",
-      "provider": {
-            "@type": "HomeAndConstructionBusiness",
-            "@id": "https://haney-code.github.io/hebuilds-llc/index.html#business",
-            "name": "HeBuilds LLC",
-            "url": "https://haney-code.github.io/hebuilds-llc/index.html",
-            "telephone": "+1-513-500-6096",
-            "email": "hebuildsllc@gmail.com",
-            "areaServed": {
-                  "@type": "Place",
-                  "name": "Greater Cincinnati"
-            },
-            "image": "https://haney-code.github.io/hebuilds-llc/assets/full-bathroom/IMG_0017.jpeg"
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": "https://haney-code.github.io/hebuilds-llc/#business",
+  "name": "HeBuilds LLC",
+  "url": "https://haney-code.github.io/hebuilds-llc/",
+  "telephone": "+1-513-500-6096",
+  "email": "hebuildsllc@gmail.com",
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Butler County, Ohio"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Clermont County, Ohio"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Hamilton County, Ohio"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Warren County, Ohio"
+    }
+  ],
+  "image": "https://haney-code.github.io/hebuilds-llc/assets/quality-bathroom/img_2457.jpg",
+  "description": "HeBuilds LLC specializes in full and half bathroom remodeling in Butler, Clermont, Hamilton and Warren counties, Ohio. Request a free quote.",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Bathroom remodeling services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Full Bathroom Remodeling",
+          "provider": {
+            "@id": "https://haney-code.github.io/hebuilds-llc/#business"
+          }
+        }
       },
-      "areaServed": {
-            "@type": "Place",
-            "name": "Greater Cincinnati"
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Half Bathroom Remodeling",
+          "provider": {
+            "@id": "https://haney-code.github.io/hebuilds-llc/#business"
+          }
+        }
       }
+    ]
+  }
 }
     </script>
+      <script src="script.js" defer></script>
   </head>
 
-<body class="fullbath-page">
-  <!-- TOP INFORMATION BAR -->
-  <div class="fullbath-topbar">
-    <div class="fullbath-topbar__inner">
-      <p>Serving Greater Cincinnati and Surrounding Communities</p>
-      <div class="fullbath-topbar__contact">
-        <a href="tel:5135006096">Call or Text: 513-500-6096</a>
-        <a href="mailto:hebuildsllc@gmail.com">Email: hebuildsllc@gmail.com</a>
+  <body>
+    <!-- ========================================
+       TOP INFORMATION BAR
+    ======================================== -->
+
+    <div class="topbar">
+      <div class="row topbar__row">
+        <p>Serving Greater Cincinnati and Surrounding Communities</p>
+
+        <div class="topbar__contact">
+          <a href="tel:5135006096"> Call or Text: 513-500-6096 </a>
+
+          <a href="mailto:hebuildsllc@gmail.com">
+            Email: hebuildsllc@gmail.com
+          </a>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- HEADER AND NAVIGATION -->
-  <header class="fullbath-header">
-    <nav class="fullbath-nav" aria-label="Main navigation">
-      <a
-        href="index.html"
-        class="nav__brand"
-        aria-label="HeBuilds LLC home"
-      >
-        <img
-          class="nav__logo"
-          src="assets/logo-metallic.svg"
-          alt="HeBuilds LLC logo"
-        />
-        <span class="nav__brand-text">
-          <span class="nav__brand-name">
-            HeBuilds <span class="nav__brand-llc">LLC</span>
-          </span>
-          <span class="nav__brand-tagline"
-            >GREATER CINCINNATI BATHROOM REMODELING</span
+    <!-- ========================================
+       NAVIGATION
+    ======================================== -->
+
+    <section id="landing">
+      <nav class="navbar">
+        <div class="row nav__row">
+          <!-- COMPANY BRANDING -->
+
+          <a
+            href="./"
+            class="nav__brand"
+            aria-label="HeBuilds LLC home"
           >
-        </span>
-      </a>
+            <img
+              class="nav__logo"
+              src="assets/logo-silver.svg"
+              alt="HeBuilds LLC logo"
+            />
 
-      <!-- DESKTOP LINKS -->
-      <ul class="fullbath-nav__links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#about">About Us</a></li>
+            <span class="nav__brand-text">
+              <span class="nav__brand-name">
+                HeBuilds
+                <span class="nav__brand-llc">LLC</span>
+              </span>
 
-        <li><a href="bathroom.html" aria-current="page">Bathrooms</a></li>
+              <span class="nav__brand-tagline">
+                GREATER CINCINNATI BATHROOM REMODELING
+              </span>
+            </span>
+          </a>
 
-        <li><a href="index.html#testimonials">Testimonials</a></li>
-        <li><a href="index.html#quote">Contact</a></li>
-      </ul>
+          <!-- DESKTOP LINKS -->
 
-      <!-- FREE QUOTE BUTTON -->
-      <a href="index.html#quote" class="fullbath-nav__quote">
-        Request a Free Quote
-      </a>
+          <ul class="nav__link--list">
+            <li class="nav__item">
+              <a href="./" class="nav__link">Home</a>
+            </li>
 
-      <!-- MOBILE MENU BUTTON -->
-      <button
-        class="fullbath-menu-button"
-        type="button"
-        aria-label="Open navigation menu"
-        aria-controls="fullbath-mobile-menu"
-        aria-expanded="false"
-        onclick="openFullbathMenu()"
-      >
-        &#9776;
-      </button>
-    </nav>
-  </header>
+            <li class="nav__item">
+              <a href="#about" class="nav__link">About Us</a>
+            </li>
 
-  <!-- MOBILE MENU OVERLAY -->
-  <div
-    class="fullbath-menu-overlay"
-    id="fullbath-menu-overlay"
-    onclick="closeFullbathMenu()"
-  ></div>
+            <li class="nav__item">
+              <a href="#services" class="nav__link">Bathrooms</a>
+            </li>
 
-  <!-- MOBILE NAVIGATION -->
-  <nav
-    class="fullbath-mobile-menu"
-    id="fullbath-mobile-menu"
-    aria-label="Mobile navigation"
-    aria-hidden="true"
-  >
-    <button
-      class="fullbath-mobile-menu__close"
-      type="button"
-      aria-label="Close navigation menu"
-      onclick="closeFullbathMenu()"
-    >
-      &times;
-    </button>
+            <li class="nav__item">
+              <a href="#testimonials" class="nav__link">
+                Testimonials
+              </a>
+            </li>
 
-    <ul class="fullbath-mobile-menu__links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="index.html#about">About Us</a></li>
-      <li><a href="bathroom.html">Bathroom Remodeling</a></li>
+            <li class="nav__item">
+              <a href="#quote" class="nav__link">Contact</a>
+            </li>
 
-      <li><a href="index.html#testimonials">Testimonials</a></li>
-      <li><a href="index.html#quote">Contact</a></li>
-      <li>
-        <a href="index.html#quote" class="fullbath-mobile-menu__quote">
-          Request a Free Quote
-        </a>
-      </li>
-    </ul>
-  </nav>
+            <li class="nav__item">
+              <a href="#quote" class="nav__quote">
+                Request a Free Quote
+              </a>
+            </li>
+          </ul>
 
-  <main>
-    <!-- GALLERY HERO -->
-    <section class="fullbath-hero">
-      <div class="fullbath-hero__inner">
-        <span class="fullbath-hero__eyebrow">
-          HeBuilds LLC Project Gallery
-        </span>
+          <!-- MOBILE MENU BUTTON -->
 
-        <h1>Timeless Bathrooms. Expertly Remodeled.</h1>
+          <button
+            class="btn__menu"
+            type="button"
+            onclick="openMenu()"
+            aria-label="Open navigation menu"
+            aria-controls="mobile-menu"
+            aria-expanded="false"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </nav>
 
-        <p>
-          Transform your bathroom into a beautiful, comfortable, and
-          functional space. Explore our completed bathroom remodeling
-          projects and discover the craftsmanship and attention to detail that
-          HeBuilds LLC brings to every renovation.
-        </p>
+      <!-- MOBILE NAVIGATION -->
+
+      <div class="modal" id="mobile-menu">
+        <button
+          class="btn__menu btn__menu--close"
+          type="button"
+          onclick="closeMenu()"
+          aria-label="Close navigation menu"
+        >
+          &times;
+        </button>
+
+        <div class="modal__links">
+          <a href="./" class="modal__link" onclick="closeMenu()">
+            Home
+          </a>
+
+          <a href="#about" class="modal__link" onclick="closeMenu()">
+            About Us
+          </a>
+
+          <a href="#services" class="modal__link" onclick="closeMenu()">Bathrooms</a>
+
+          <a
+            href="#testimonials"
+            class="modal__link"
+            onclick="closeMenu()"
+          >
+            Testimonials
+          </a>
+
+          <a href="#quote" class="modal__link" onclick="closeMenu()">
+            Contact
+          </a>
+
+          <a
+            href="#quote"
+            class="modal__link modal__link--primary"
+            onclick="closeMenu()"
+          >
+            Request a Free Quote
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- FINISHED BATHROOM PHOTO GALLERY -->
-    <section class="fullbath-section" id="gallery">
-      <div class="fullbath-section__heading">
-        <h2>Finished Bathroom Photo Gallery</h2>
-        <p>
-          Explore our completed bathroom remodeling projects. Click any
-          photo to view the full-size image.
-        </p>
+    <main>
+      <!-- ========================================
+         HERO SECTION
+      ======================================== -->
+
+      <section class="hero">
+        <div class="container">
+          <div class="row hero__row">
+            <div class="hero__content">
+              <div class="hero__identity">
+                <h1>
+                  <small class="hero__seo-label">Greater Cincinnati Bathroom Remodeling</small>
+                  Beautiful Bathrooms.
+                  <span>Built Around You.</span>
+                </h1>
+              </div>
+
+              <p class="hero__description">
+                HeBuilds LLC helps Greater Cincinnati homeowners bring their
+                remodeling visions to life with full and half bathroom renovations across Butler, Clermont, Hamilton and Warren counties in Ohio.
+              </p>
+
+              <div class="hero__actions">
+                <a href="#quote" class="button button--light">
+                  Request a Free Quote
+                </a>
+
+                <a href="#services" class="button button--outline-light">
+                  Explore Our Services
+                </a>
+              </div>
+            </div>
+
+            <div class="hero__image">
+              <img
+                src="assets/quality-bathroom/img_2457.jpg"
+                alt="Completed bathroom vanity and bathtub area"
+                fetchpriority="high"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+         ABOUT US SECTION
+      ======================================== -->
+
+      <section id="about" class="about">
+        <div class="container">
+          <div class="row about__row">
+            <div class="about__content">
+              <p class="about__subtitle">ABOUT HEBUILDS LLC</p>
+
+              <h2 class="about__title">
+                Quality Remodeling. Family-Centered Service.
+              </h2>
+
+              <p>
+                At HeBuilds LLC, we believe your home should reflect the way you
+                live. Whether you're updating a full bathroom or improving a half bath,
+                our goal is to deliver
+                workmanship you can appreciate for years to come.
+              </p>
+
+              <p>
+                We take pride in providing a personal remodeling experience
+                built on trust, communication, and attention to detail. Every
+                project is an opportunity to help homeowners make better use of
+                their space.
+              </p>
+
+              <p>
+                Our family-centered approach also includes working alongside
+                trusted family partners who specialize in plumbing and
+                electrical services, helping bring different aspects of a
+                remodeling project together.
+              </p>
+
+              <p class="about__closing">
+                <strong>
+                  From the first conversation to the final details, we're
+                  committed to helping you create a home you'll love.
+                </strong>
+              </p>
+            </div>
+
+            <!-- THREE BATHROOM PHOTOS -->
+
+            <div class="about__media">
+              <div class="about__image--top">
+                <img
+                  src="assets/full-bathroom/IMG_2657.PNG"
+                  alt="HeBuilds LLC bathroom remodeling project, main view"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="about__image--bottom">
+                <img
+                  src="assets/full-bathroom/IMG_2659.PNG"
+                  alt="HeBuilds LLC bathroom remodeling project, second view"
+                  loading="lazy"
+                />
+
+                <img
+                  src="assets/full-bathroom/IMG_2660.PNG"
+                  alt="HeBuilds LLC bathroom remodeling project, third view"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+         SERVICES SECTION
+      ======================================== -->
+
+      <section id="services" class="services section--light">
+        <div class="container">
+          <div class="row">
+            <div class="section__heading">
+              <p class="section__eyebrow">WHAT WE DO</p>
+
+              <h2>Our Bathroom Remodeling Services</h2>
+
+              <p>
+                Explore our bathroom remodeling services designed
+                to improve the comfort, functionality, and beauty of your home.
+              </p>
+            </div>
+
+            <div class="services__grid">
+              <!-- BATHROOM REMODELING -->
+
+              <article class="service__card">
+                <div class="bath-slideshow" role="region" aria-label="Bathroom project slideshow">
+                  <div class="bath-slides">
+                    <img class="bath-slide is-active" src="assets/quality-bathroom/img_0018.jpeg" alt="Bathroom remodeling project photo 1" loading="lazy" aria-hidden="false" />
+                    <img class="bath-slide" src="assets/quality-bathroom/img_0304.jpeg" alt="Bathroom remodeling project photo 2" loading="lazy" aria-hidden="true" />
+                    <img class="bath-slide" src="assets/quality-bathroom/img_0305.jpeg" alt="Bathroom remodeling project photo 3" loading="lazy" aria-hidden="true" />
+                    <img class="bath-slide" src="assets/quality-bathroom/img_2457.jpg" alt="Bathroom remodeling project photo 4" loading="lazy" aria-hidden="true" />
+                    <img class="bath-slide" src="assets/quality-bathroom/img_2458.jpg" alt="Bathroom remodeling project photo 5" loading="lazy" aria-hidden="true" />
+                    <img class="bath-slide" src="assets/quality-bathroom/img_2460.jpg" alt="Bathroom remodeling project photo 6" loading="lazy" aria-hidden="true" />
+                    <img class="bath-slide" src="assets/quality-bathroom/img_2461.jpg" alt="Bathroom remodeling project photo 7" loading="lazy" aria-hidden="true" />
+                    <img class="bath-slide" src="assets/quality-bathroom/img_2462.JPG" alt="Bathroom remodeling project photo 8" loading="lazy" aria-hidden="true" />
+                    <img class="bath-slide" src="assets/quality-bathroom/img_2464.JPG" alt="Bathroom remodeling project photo 9" loading="lazy" aria-hidden="true" />
+                    <img class="bath-slide" src="assets/quality-bathroom/img_7267.jpeg" alt="Bathroom remodeling project photo 10" loading="lazy" aria-hidden="true" />
+                    <button type="button" class="bath-prev" aria-label="Previous photo">&#10094;</button>
+                    <button type="button" class="bath-next" aria-label="Next photo">&#10095;</button>
+                  </div>
+                  <div class="bath-controls">
+                    <button type="button" class="bath-toggle" aria-label="Pause slideshow">Pause</button>
+                    <div class="bath-dots" role="group" aria-label="Choose photo"></div>
+                  </div>
+                </div>
+
+                <div class="service__card--content">
+                  <h3>Bathroom Remodeling</h3>
+
+                  <p>
+                    Refresh your bathroom with a thoughtful remodeling project
+                    that balances style and everyday functionality. Whether
+                    you're updating a full bathroom or improving a half bath, we
+                    can help transform the space.
+                  </p>
+
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+         TESTIMONIALS
+      ======================================== -->
+
+      <section id="testimonials" class="testimonials">
+        <div class="container">
+          <div class="row">
+            <div class="section__heading">
+              <p class="section__eyebrow">HOMEOWNER EXPERIENCES</p>
+
+              <h2>Testimonials</h2>
+
+              <p>
+                Examples of the kinds of remodeling experiences we strive to
+                provide.
+              </p>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: -20px 0 32px">
+              <div
+                style="
+                  display: inline-flex;
+                  box-sizing: border-box;
+                  width: 280px;
+                  max-width: 100%;
+                  min-height: 80px;
+                  justify-content: center;
+                  align-items: center;
+                  gap: 16px;
+                  padding: 16px 24px;
+                  border: 1px solid #e1e7ef;
+                  border-radius: 8px;
+                  color: #fff;
+                  background: #182c49;
+                "
+              >
+                <strong style="font-size: 36px; line-height: 1">A+</strong>
+                <span
+                  style="text-align: left; font-size: 14px; line-height: 1.5"
+                >
+                  <strong>BBB Rating</strong><br />
+                  Better Business Bureau
+                </span>
+              </div>
+              <div
+                style="
+                  display: inline-flex;
+                  box-sizing: border-box;
+                  width: 280px;
+                  max-width: 100%;
+                  min-height: 80px;
+                  justify-content: center;
+                  align-items: center;
+                  gap: 16px;
+                  padding: 16px 24px;
+                  border: 1px solid #e1e7ef;
+                  border-radius: 8px;
+                  color: #fff;
+                  background: #182c49;
+                "
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true" style="flex-shrink: 0">
+                  <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <span
+                  style="text-align: left; font-size: 14px; line-height: 1.5"
+                >
+                  <strong>Background Checked</strong>
+                </span>
+              </div>
+            </div>
+
+            <div class="testimonials__grid">
+              <!-- LINDSEY B. TESTIMONIAL -->
+
+              <article class="testimonial__card">
+                <div class="testimonial__stars" aria-label="Five stars">
+                  ★★★★★
+                </div>
+
+                <h3>Bathroom Remodel</h3>
+
+                <p class="testimonial__quote">
+                  "His attention to detail was excellent and he is extremely
+                  polite and honest - just an overall great contractor to work
+                  with. I’ve already recommended him to friends and would
+                  absolutely hire him again in the future!"
+                </p>
+
+                <div class="testimonial__customer">
+                  <div class="testimonial__avatar">LB</div>
+
+                  <div class="testimonial__customer-info">
+                    <h4>Lindsey B.</h4>
+                    <p>Bathroom Remodeling</p>
+                  </div>
+                </div>
+
+                <p class="testimonial__disclaimer">
+                  Thumbtack review
+                </p>
+              </article>
+
+              <!-- BRENDA C. TESTIMONIAL -->
+
+              <article class="testimonial__card">
+                <div class="testimonial__stars" aria-label="Five stars">
+                  ★★★★★
+                </div>
+
+                <h3>Bathroom Remodel</h3>
+
+                <p class="testimonial__quote">
+                  "Terry was easy to work with, very polite and mannerly. He
+                  did a fantastic job remodeling our bathroom. I would
+                  definitely hire him again. He's a great guy."
+                </p>
+
+                <div class="testimonial__customer">
+                  <div class="testimonial__avatar">BC</div>
+
+                  <div class="testimonial__customer-info">
+                    <h4>Brenda C.</h4>
+                    <p>Bathroom Remodeling</p>
+                  </div>
+                </div>
+
+                <p class="testimonial__disclaimer">
+                  Thumbtack review
+                </p>
+              </article>
+            </div>
+
+            <!-- TESTIMONIAL CONTACT AREA -->
+
+            <div class="testimonials__cta">
+              <h3>Ready to Transform Your Home?</h3>
+
+              <p>Let's discuss your bathroom remodeling project.</p>
+
+              <div class="testimonials__contact">
+                <a
+                  href="tel:5135006096"
+                  class="testimonials__contact-link"
+                  aria-label="Call HeBuilds LLC at 513-500-6096"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2
+                    19.79 19.79 0 0 1-8.63-3.07
+                    19.5 19.5 0 0 1-6-6
+                    19.79 19.79 0 0 1-3.07-8.67
+                    A2 2 0 0 1 4.11 2h3
+                    a2 2 0 0 1 2 1.72
+                    c.12.96.34 1.9.66 2.81
+                    a2 2 0 0 1-.45 2.11L8.09 9.91
+                    a16 16 0 0 0 6 6l1.27-1.27
+                    a2 2 0 0 1 2.11-.45
+                    c.91.32 1.85.54 2.81.66
+                    A2 2 0 0 1 22 16.92z"
+                    ></path>
+                  </svg>
+
+                  <span>513-500-6096</span>
+                </a>
+
+                <a
+                  href="mailto:hebuildsllc@gmail.com"
+                  class="testimonials__contact-link"
+                  aria-label="Email HeBuilds LLC"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-10 6L2 7"></path>
+                  </svg>
+
+                  <span>hebuildsllc@gmail.com</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+         REQUEST A FREE QUOTE / CONTACT
+      ======================================== -->
+
+      
+      <section id="quote" class="quote">
+        <div class="container">
+          <div class="row quote__layout">
+            <div class="quote__content">
+              <p class="section__eyebrow">GET IN TOUCH</p>
+
+              <h2>Request a Free Bathroom Remodeling Quote</h2>
+
+              <p>
+                Thinking about remodeling your bathroom? Tell us a
+                little about your project and we'll look forward to discussing
+                your ideas.
+              </p>
+
+              <div class="quote__highlights">
+                <p>✓ Bathroom Remodeling</p>
+                <p>✓ Greater Cincinnati Area</p>
+
+                <p>
+                  Phone:
+                  <a href="tel:5135006096">513-500-6096</a>
+                </p>
+
+                <p>
+                  Email:
+                  <a href="mailto:hebuildsllc@gmail.com">
+                    hebuildsllc@gmail.com
+                  </a>
+                </p>
+              </div>
+            </div>
+
+            <div class="quote__form--wrapper">
+              <h3>Request a Free Quote</h3>
+
+              <p>
+                Complete the form below to tell us about your remodeling
+                project.
+              </p>
+
+              <form
+                class="quote__form"
+                action="https://formsubmit.co/hebuildsllc@gmail.com"
+                method="POST"
+              >
+                <input
+                  type="hidden"
+                  name="_subject"
+                  value="New HeBuilds LLC Website Quote Request"
+                />
+
+                <input type="hidden" name="_captcha" value="true" />
+
+                <div class="form__honeypot">
+                  <input
+                    type="text"
+                    name="_honey"
+                    tabindex="-1"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="quote__form--grid">
+                  <div class="form__group">
+                    <label for="full-name">Full Name *</label>
+
+                    <input
+                      type="text"
+                      id="full-name"
+                      name="Full Name"
+                      placeholder="Your full name"
+                      autocomplete="name"
+                      required
+                    />
+                  </div>
+
+                  <div class="form__group">
+                    <label for="email">Email Address *</label>
+
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      placeholder="Your email address"
+                      autocomplete="email"
+                      required
+                    />
+                  </div>
+
+                  <div class="form__group">
+                    <label for="phone">Phone Number *</label>
+
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="Phone Number"
+                      placeholder="Your phone number"
+                      autocomplete="tel"
+                      required
+                    />
+                  </div>
+
+                  <div class="form__group">
+                    <label for="zip">ZIP Code</label>
+
+                    <input
+                      type="text"
+                      id="zip"
+                      name="ZIP Code"
+                      placeholder="Your ZIP code"
+                      autocomplete="postal-code"
+                    />
+                  </div>
+
+                  <div class="form__group">
+                    <label for="service">Project Type *</label>
+
+                    <select id="service" name="Project Type" required>
+                      <option value="">Select a service</option>
+                      <option value="Full Bathroom Remodeling">Full Bathroom Remodeling</option>
+                      <option value="Half Bathroom Remodeling">Half Bathroom Remodeling</option>
+                    </select>
+                  </div>
+
+                  <div class="form__group">
+                    <label for="timeline">Project Timeline</label>
+
+                    <select id="timeline" name="Project Timeline">
+                      <option value="">Select a timeline</option>
+                      <option value="As Soon As Possible">
+                        As Soon As Possible
+                      </option>
+                      <option value="Within 1-3 Months">
+                        Within 1–3 Months
+                      </option>
+                      <option value="Within 3-6 Months">
+                        Within 3–6 Months
+                      </option>
+                      <option value="Just Planning">Just Planning</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form__group">
+                  <label for="budget">Estimated Budget</label>
+
+                  <select id="budget" name="Estimated Budget">
+                    <option value="">Select a budget range</option>
+                    <option value="Under $5,000">Under $5,000</option>
+                    <option value="$5,000-$10,000">$5,000–$10,000</option>
+                    <option value="$10,000-$20,000">$10,000–$20,000</option>
+                    <option value="$20,000-$40,000">$20,000–$40,000</option>
+                    <option value="$40,000+">$40,000+</option>
+                    <option value="Not Sure">Not Sure Yet</option>
+                  </select>
+                </div>
+
+                <div class="form__group">
+                  <label for="message">Tell Us About Your Project *</label>
+
+                  <textarea
+                    id="message"
+                    name="Project Details"
+                    placeholder="Describe your remodeling ideas..."
+                    required
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="button button--primary quote__submit"
+                >
+                  Submit Quote Request
+                </button>
+
+                <p class="quote__privacy">
+                  Your information will only be used to respond to your inquiry.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================
+       FOOTER
+    ======================================== -->
+
+    <footer>
+      <div class="container">
+        <div class="row footer__row">
+          <!-- COMPANY INFORMATION -->
+
+          <div class="footer__column footer__company">
+            <a
+              href="./"
+              class="footer__logo"
+              aria-label="HeBuilds LLC home"
+            >
+              <img src="assets/logo-silver.svg" alt="HeBuilds LLC" />
+            </a>
+
+            <p>
+              HeBuilds LLC provides bathroom remodeling services
+              for homeowners throughout Greater Cincinnati.
+            </p>
+          </div>
+
+          <!-- QUICK LINKS -->
+
+          <div class="footer__column">
+            <h3>Quick Links</h3>
+
+            <ul class="footer__links">
+              <li><a href="./">Home</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#services">Services</a></li>
+              <li>
+                <a href="#testimonials">Testimonials</a>
+              </li>
+
+              <li><a href="#quote">Contact</a></li>
+            </ul>
+          </div>
+
+<!-- CONTACT -->
+
+          <div class="footer__column">
+            <h3>Contact Us</h3>
+
+            <p>Greater Cincinnati, Ohio</p>
+
+            <p>
+              <a href="tel:5135006096">513-500-6096</a>
+            </p>
+
+            <p>
+              <a href="mailto:hebuildsllc@gmail.com">hebuildsllc@gmail.com</a>
+            </p>
+
+            <a
+              href="#quote"
+              class="button button--primary footer__button"
+            >
+              Request a Free Quote
+            </a>
+          </div>
+        </div>
+
+        <details id="service-areas" class="footer__areas">
+          <summary>Service Areas</summary>
+          <div class="footer__areas-grid">
+              <p style="grid-column: 1 / -1; text-align: center;">Proudly serving Butler, Clermont, Hamilton and Warren counties in Southwest Ohio.</p>
+              <div>
+                <h3>Butler County, Ohio</h3>
+                <p>Fairfield, Fairfield Township, Hamilton, Hanover Township, Lemon Township, Liberty Township, Madison Township, Middletown, Monroe, Morgan Township, Oxford, Ross Township, St. Clair Township, Trenton and West Chester Township, and surrounding communities.</p>
+              </div>
+              <div>
+                <h3>Clermont County, Ohio</h3>
+                <p>Amelia, Batavia, Batavia Township, Bethel, Goshen, Loveland, Miami Township, Milford, New Richmond, Owensville, Pierce Township, Stonelick Township, Tate Township, Union Township and Williamsburg, and surrounding communities.</p>
+              </div>
+              <div>
+                <h3>Hamilton County, Ohio</h3>
+                <p>Anderson Township, Blue Ash, Cincinnati, Colerain Township, Delhi Township, Green Township, Harrison, Indian Hill, Loveland, Madeira, Mariemont, Miami Township, Montgomery, Norwood, Sharonville, Springfield Township, Sycamore Township, Symmes Township, Whitewater Township and Wyoming, and surrounding communities.</p>
+              </div>
+              <div>
+                <h3>Warren County, Ohio</h3>
+                <p>Clearcreek Township, Deerfield Township, Franklin, Hamilton Township, Landen, Lebanon, Maineville, Mason, Morrow, Salem Township, South Lebanon, Springboro, Turtlecreek Township, Union Township and Waynesville, and surrounding communities.</p>
+              </div>
+          </div>
+        </details>
+
+        <div class="row footer__bottom">
+          <p>&copy; 2026 HeBuilds LLC. All Rights Reserved.</p>
+        </div>
       </div>
+    </footer>
 
-      <div class="fullbath-grid">
-        <!-- PHOTO 1 -->
-        <figure class="fullbath-photo">
-          <a href="assets/full-bathroom/IMG_0014.jpeg" target="_blank" rel="noopener noreferrer">
-            <img src="assets/full-bathroom/IMG_0014.jpeg" alt="Finished bathroom remodeling project view" loading="lazy" />
-          </a>
-          <figcaption>Completed Bathroom</figcaption>
-        </figure>
-
-        <!-- PHOTO 2 -->
-        <figure class="fullbath-photo">
-          <a href="assets/full-bathroom/IMG_0015.jpeg" target="_blank" rel="noopener noreferrer">
-            <img src="assets/full-bathroom/IMG_0015.jpeg" alt="Finished shower and bathroom tilework" loading="lazy" />
-          </a>
-          <figcaption>Shower Tilework</figcaption>
-        </figure>
-
-        <!-- PHOTO 3 -->
-        <figure class="fullbath-photo">
-          <a href="assets/full-bathroom/IMG_0016.jpeg" target="_blank" rel="noopener noreferrer">
-            <img src="assets/full-bathroom/IMG_0016.jpeg" alt="Bathroom shower tile and finishing details" loading="lazy" />
-          </a>
-          <figcaption>Custom Shower Details</figcaption>
-        </figure>
-
-        <!-- PHOTO 4 -->
-        <figure class="fullbath-photo">
-          <a href="assets/full-bathroom/IMG_0017.jpeg" target="_blank" rel="noopener noreferrer">
-            <img src="assets/full-bathroom/IMG_0017.jpeg" alt="Completed bathroom vanity and bathtub area" loading="lazy" />
-          </a>
-          <figcaption>Vanity and Bathtub</figcaption>
-        </figure>
-
-        <!-- PHOTO 5 -->
-        <figure class="fullbath-photo">
-          <a href="assets/full-bathroom/IMG_0018.jpeg" target="_blank" rel="noopener noreferrer">
-            <img src="assets/full-bathroom/IMG_0018.jpeg" alt="Bathroom shower and finished flooring" loading="lazy" />
-          </a>
-          <figcaption>Shower and Flooring</figcaption>
-        </figure>
-
-        <!-- PHOTO 6 -->
-        <figure class="fullbath-photo">
-          <a href="assets/full-bathroom/IMG_0019.jpeg" target="_blank" rel="noopener noreferrer">
-            <img src="assets/full-bathroom/IMG_0019.jpeg" alt="Updated bathroom layout" loading="lazy" />
-          </a>
-          <figcaption>Updated Bathroom Layout</figcaption>
-        </figure>
-
-        <!-- PHOTO 7 -->
-        <figure class="fullbath-photo">
-          <a href="assets/full-bathroom/IMG_0020.jpeg" target="_blank" rel="noopener noreferrer">
-            <img src="assets/full-bathroom/IMG_0020.jpeg" alt="Finished bathroom interior" loading="lazy" />
-          </a>
-          <figcaption>Finished Bathroom Interior</figcaption>
-        </figure>
-
-        <!-- PHOTO 8 -->
-        <figure class="fullbath-photo">
-          <a href="assets/full-bathroom/IMG_0021.jpeg" target="_blank" rel="noopener noreferrer">
-            <img src="assets/full-bathroom/IMG_0021.jpeg" alt="Bathroom vanity and countertop" loading="lazy" />
-          </a>
-          <figcaption>Vanity and Countertop</figcaption>
-        </figure>
-
-        <!-- PHOTO 9 -->
-        <figure class="fullbath-photo">
-          <a href="assets/full-bathroom/IMG_0022.jpeg" target="_blank" rel="noopener noreferrer">
-            <img src="assets/full-bathroom/IMG_0022.jpeg" alt="Finished bathroom details" loading="lazy" />
-          </a>
-          <figcaption>Finishing Details</figcaption>
-        </figure>
-
-        <!-- PHOTO 10 -->
-        <figure class="fullbath-photo">
-          <a href="assets/full-bathroom/IMG_2657.PNG" target="_blank" rel="noopener noreferrer">
-            <img src="assets/full-bathroom/IMG_2657.PNG" alt="Completed white double-sink bathroom vanity" loading="lazy" />
-          </a>
-          <figcaption>Double-Sink Vanity</figcaption>
-        </figure>
-
-        <!-- PHOTO 11 -->
-        <figure class="fullbath-photo">
-          <a href="assets/full-bathroom/IMG_2659.PNG" target="_blank" rel="noopener noreferrer">
-            <img src="assets/full-bathroom/IMG_2659.PNG" alt="New tiled shower with mosaic flooring" loading="lazy" />
-          </a>
-          <figcaption>New Shower Tile</figcaption>
-        </figure>
-
-        <!-- PHOTO 12 -->
-        <figure class="fullbath-photo">
-          <a href="assets/full-bathroom/IMG_2660.PNG" target="_blank" rel="noopener noreferrer">
-            <img src="assets/full-bathroom/IMG_2660.PNG" alt="Recessed shower storage niches" loading="lazy" />
-          </a>
-          <figcaption>Recessed Shower Niches</figcaption>
-        </figure>
-
-        <!-- PHOTO 13 -->
-        <figure class="fullbath-photo">
-          <a href="assets/full-bathroom/IMG_2661.PNG" target="_blank" rel="noopener noreferrer">
-            <img src="assets/full-bathroom/IMG_2661.PNG" alt="Finished shower with hexagonal floor tile" loading="lazy" />
-          </a>
-          <figcaption>Shower Flooring</figcaption>
-        </figure>
-
-        <!-- PHOTO 14 -->
-        <figure class="fullbath-photo">
-          <a href="assets/full-bathroom/IMG_2662.PNG" target="_blank" rel="noopener noreferrer">
-            <img src="assets/full-bathroom/IMG_2662.PNG" alt="Completed bathroom with vanity, toilet, and gray flooring" loading="lazy" />
-          </a>
-          <figcaption>Updated Bathroom Layout</figcaption>
-        </figure>
-
-        <!-- PHOTO 15 -->
-        <figure class="fullbath-photo">
-          <a href="assets/full-bathroom/IMG_2663.PNG" target="_blank" rel="noopener noreferrer">
-            <img src="assets/full-bathroom/IMG_2663.PNG" alt="Finished tiled shower wall and window" loading="lazy" />
-          </a>
-          <figcaption>Shower Window and Tile</figcaption>
-        </figure>
-
-        <!-- PHOTO 16 -->
-        <figure class="fullbath-photo">
-          <a href="assets/full-bathroom/IMG_2664.PNG" target="_blank" rel="noopener noreferrer">
-            <img src="assets/full-bathroom/IMG_2664.PNG" alt="Completed bathroom with white double vanity and mirror" loading="lazy" />
-          </a>
-          <figcaption>Completed Bathroom</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- REQUEST A FREE QUOTE -->
-    <section class="fullbath-cta">
-      <div class="fullbath-cta__inner">
-        <h2>Ready to Transform Your Bathroom?</h2>
-        <p>
-          Whether you're updating an older bathroom, replacing a shower, or
-          planning a complete renovation, HeBuilds LLC is ready to discuss
-          your project and help bring your vision to life.
-        </p>
-        <a href="index.html#quote" class="fullbath-cta__button">
-          Request a Free Quote
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="fullbath-footer">
-    <div class="fullbath-footer__inner">
-      <!-- COMPANY -->
-      <div class="fullbath-footer__brand">
-        <a href="index.html">
-          <img src="assets/logo-silver.svg" alt="HeBuilds LLC" class="fullbath-footer__logo" />
-        </a>
-        <p>
-          Quality remodeling and family-centered service for homeowners
-          throughout Greater Cincinnati and surrounding communities.
-        </p>
-      </div>
-
-      <!-- QUICK LINKS -->
-      <div>
-        <h3>Quick Links</h3>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="index.html#about">About Us</a></li>
-          <li><a href="index.html#services">Services</a></li>
-          <li><a href="index.html#testimonials">Testimonials</a></li>
-          <li><a href="index.html#quote">Contact Us</a></li>
-        </ul>
-      </div>
-
-      <!-- SERVICES -->
-      <div>
-        <h3>Our Services</h3>
-        <ul>
-          <li><a href="bathroom.html">Bathroom Remodeling</a></li>
-
-        </ul>
-      </div>
-
-      <!-- CONTACT -->
-      <div class="fullbath-footer__contact">
-        <h3>Contact Us</h3>
-        <ul>
-          <li><a href="tel:5135006096">513-500-6096</a></li>
-          <li><a href="mailto:hebuildsllc@gmail.com">hebuildsllc@gmail.com</a></li>
-          <li>Greater Cincinnati, Ohio</li>
-        </ul>
-        <a href="index.html#quote" class="fullbath-footer__quote">Request a Free Quote</a>
-      </div>
-    </div>
-
-    <div class="fullbath-footer__tablet-quote">
-      <a href="index.html#quote" class="fullbath-footer__quote">Request a Free Quote</a>
-    </div>
-
-    <div class="fullbath-footer__bottom">
-      <p>&copy; 2026 HeBuilds LLC. All Rights Reserved.</p>
-    </div>
-  </footer>
-
-  <!-- MOBILE NAVIGATION JAVASCRIPT -->
-  <script>
-    function openFullbathMenu() {
-      const menu = document.getElementById("fullbath-mobile-menu");
-      const overlay = document.getElementById("fullbath-menu-overlay");
-      const button = document.querySelector(".fullbath-menu-button");
-
-      menu.classList.add("is-open");
-      overlay.classList.add("is-open");
-
-      menu.setAttribute("aria-hidden", "false");
-      button.setAttribute("aria-expanded", "true");
-
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeFullbathMenu() {
-      const menu = document.getElementById("fullbath-mobile-menu");
-      const overlay = document.getElementById("fullbath-menu-overlay");
-      const button = document.querySelector(".fullbath-menu-button");
-
-      menu.classList.remove("is-open");
-      overlay.classList.remove("is-open");
-
-      menu.setAttribute("aria-hidden", "true");
-      button.setAttribute("aria-expanded", "false");
-
-      document.body.style.overflow = "";
-    }
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        closeFullbathMenu();
-      }
-    });
-
-    document
-      .querySelectorAll(".fullbath-mobile-menu a")
-      .forEach(function (link) {
-        link.addEventListener("click", closeFullbathMenu);
-      });
-  </script>
-</body>
+    <!-- ========================================
+       MOBILE MENU JAVASCRIPT
+    ======================================== -->
+  </body>
 </html>
