@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://haney-code.github.io/hebuilds-llc/sitemap.xml
+
+Sitemap: https://www.hebuildsbathrooms.com/sitemap.xml

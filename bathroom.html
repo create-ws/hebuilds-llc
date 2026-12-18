@@ -207,123 +207,357 @@
       }
 
       /* Bathroom services slideshow */
-      .bath-slideshow { width: 100%; max-width: 360px; margin: 0 auto; }
-      .bath-slides { position: relative; aspect-ratio: 3 / 4; max-height: 420px; overflow: hidden; background: #182c49; border-radius: 8px; }
-      .bath-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .65s ease; }
-      .bath-slide.is-active { opacity: 1; }
-      .bath-prev, .bath-next { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,.65); color: white; border: 0; border-radius: 50%; width: 42px; height: 42px; cursor: pointer; z-index: 2; }
-      .bath-prev { left: 10px; } .bath-next { right: 10px; }
-      .bath-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 12px 6px; }
-      .bath-toggle { background: #182c49; color: white; border: 0; border-radius: 4px; padding: 8px 12px; cursor: pointer; }
-      .bath-dots { display: flex; flex-wrap: wrap; justify-content: center; }
-      .bath-dot { width: 24px; height: 24px; display: grid; place-items: center; border: 0; background: transparent; cursor: pointer; }
-      .bath-dot::after { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #9ca3af; }
-      .bath-dot[aria-current="true"]::after { background: #182c49; }
-      .bath-slideshow button:focus-visible { outline: 2px solid #3478bd; outline-offset: 2px; }
-      @media (prefers-reduced-motion: reduce) { .bath-slide { transition: none; } }
-      .gallery__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-      .gallery__grid figure { margin: 0; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 25px rgba(24,44,73,.08); }
-      .gallery__grid img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; }
-      @media (max-width: 768px) { .gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
-      @media (max-width: 480px) { .gallery__grid { grid-template-columns: 1fr; } }
-
-      .gallery__comparisons { display: grid; gap: 32px; max-width: 900px; margin: 0 auto; }
-      .gallery__pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
-      .gallery__pair figure { margin: 0; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 25px rgba(24,44,73,.08); }
-      .gallery__pair img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: contain; }
-      .gallery__pair a, .gallery__grid a { display: block; }
-      .gallery__pair figcaption, .gallery__grid figcaption { background: #182c49; color: #fff; text-align: center; padding: 12px 6px; font-weight: 600; }
-      .gallery__extra-heading { text-align: center; margin: 48px 0 24px; }
-      @media (max-width: 480px) { .gallery__pair { gap: 8px; } .gallery__pair figcaption { font-size: 12px; } }
-    
-      .completed-carousel { max-width: 900px; margin: 0 auto; }
-      .completed-photos { background: #f4f5f7; border-radius: 10px; overflow: hidden; }
-      .completed-slide { margin: 0; }
-      .completed-slide[hidden] { display: none !important; }
-      .completed-slide a { display: block; }
-      .completed-slide img { display: block; width: 100%; height: min(55vh, 440px); height: min(55dvh, 440px); object-fit: contain; }
-      .completed-controls, .completed-dots { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-      .completed-controls button { background: #fff; color: #182c49; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 16px; cursor: pointer; font: inherit; }
-      .completed-carousel { position: relative; --completed-height: min(55vh, 440px); --completed-height: min(55dvh, 440px); }
-      .completed-controls [data-prev], .completed-controls [data-next] { position: absolute; top: calc(var(--completed-height) / 2); transform: translateY(-50%); z-index: 2; background: rgba(255,255,255,.94); padding: 8px 12px; }
-      .completed-controls [data-prev] { left: 8px; }
-      .completed-controls [data-next] { right: 8px; }
-      .completed-dots button { width: 12px; height: 12px; border: 1px solid #64748b; border-radius: 50%; background: #fff; padding: 0; cursor: pointer; }
-      .completed-dots button[aria-current="true"] { background: #182c49; }
-      .completed-carousel button:focus-visible { outline: 2px solid #182c49; outline-offset: 3px; }
-    </style>
-  
-    <!-- SEARCH ENGINE AND SOCIAL SHARING METADATA -->
-    <link rel="canonical" href="https://haney-code.github.io/hebuilds-llc/bathroom.html" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="HeBuilds LLC" />
-    <meta property="og:title" content="Bathroom Remodeling Gallery | HeBuilds LLC" />
-    <meta property="og:description" content="Explore finished bathroom remodeling projects by HeBuilds LLC in Greater Cincinnati." />
-    <meta property="og:url" content="https://haney-code.github.io/hebuilds-llc/bathroom.html" />
-    <meta property="og:image" content="https://haney-code.github.io/hebuilds-llc/assets/quality-bathroom/img_2457.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
-  "@id": "https://haney-code.github.io/hebuilds-llc/#business",
-  "name": "HeBuilds LLC",
-  "url": "https://haney-code.github.io/hebuilds-llc/",
-  "telephone": "+1-513-500-6096",
-  "email": "hebuildsllc@gmail.com",
-  "areaServed": [
-    {
-      "@type": "AdministrativeArea",
-      "name": "Butler County, Ohio"
-    },
-    {
-      "@type": "AdministrativeArea",
-      "name": "Clermont County, Ohio"
-    },
-    {
-      "@type": "AdministrativeArea",
-      "name": "Hamilton County, Ohio"
-    },
-    {
-      "@type": "AdministrativeArea",
-      "name": "Warren County, Ohio"
-    }
-  ],
-  "image": "https://haney-code.github.io/hebuilds-llc/assets/quality-bathroom/img_2457.jpg",
-  "description": "HeBuilds LLC specializes in full and half bathroom remodeling in Butler, Clermont, Hamilton and Warren counties, Ohio. Request a free quote.",
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Bathroom remodeling services",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Full Bathroom Remodeling",
-          "provider": {
-            "@id": "https://haney-code.github.io/hebuilds-llc/#business"
-          }
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Half Bathroom Remodeling",
-          "provider": {
-            "@id": "https://haney-code.github.io/hebuilds-llc/#business"
-          }
+      .bath-slideshow {
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto;
+      }
+      .bath-slides {
+        position: relative;
+        aspect-ratio: 3 / 4;
+        max-height: 420px;
+        overflow: hidden;
+        background: #182c49;
+        border-radius: 8px;
+      }
+      .bath-slide {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        opacity: 0;
+        transition: opacity 0.65s ease;
+      }
+      .bath-slide.is-active {
+        opacity: 1;
+      }
+      .bath-prev,
+      .bath-next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.65);
+        color: white;
+        border: 0;
+        border-radius: 50%;
+        width: 42px;
+        height: 42px;
+        cursor: pointer;
+        z-index: 2;
+      }
+      .bath-prev {
+        left: 10px;
+      }
+      .bath-next {
+        right: 10px;
+      }
+      .bath-controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 6px;
+      }
+      .bath-toggle {
+        background: #182c49;
+        color: white;
+        border: 0;
+        border-radius: 4px;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      .bath-dots {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .bath-dot {
+        width: 24px;
+        height: 24px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+      .bath-dot::after {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #9ca3af;
+      }
+      .bath-dot[aria-current="true"]::after {
+        background: #182c49;
+      }
+      .bath-slideshow button:focus-visible {
+        outline: 2px solid #3478bd;
+        outline-offset: 2px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bath-slide {
+          transition: none;
         }
       }
-    ]
-  }
-}
+      .gallery__grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .gallery__grid figure {
+        margin: 0;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(24, 44, 73, 0.08);
+      }
+      .gallery__grid img {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: contain;
+      }
+      @media (max-width: 768px) {
+        .gallery__grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 16px;
+        }
+      }
+      @media (max-width: 480px) {
+        .gallery__grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .gallery__comparisons {
+        display: grid;
+        gap: 32px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .gallery__pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .gallery__pair figure {
+        margin: 0;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(24, 44, 73, 0.08);
+      }
+      .gallery__pair img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: contain;
+      }
+      .gallery__pair a,
+      .gallery__grid a {
+        display: block;
+      }
+      .gallery__pair figcaption,
+      .gallery__grid figcaption {
+        background: #182c49;
+        color: #fff;
+        text-align: center;
+        padding: 12px 6px;
+        font-weight: 600;
+      }
+      .gallery__extra-heading {
+        text-align: center;
+        margin: 48px 0 24px;
+      }
+      @media (max-width: 480px) {
+        .gallery__pair {
+          gap: 8px;
+        }
+        .gallery__pair figcaption {
+          font-size: 12px;
+        }
+      }
+
+      .completed-carousel {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .completed-photos {
+        background: #f4f5f7;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .completed-slide {
+        margin: 0;
+      }
+      .completed-slide[hidden] {
+        display: none !important;
+      }
+      .completed-slide a {
+        display: block;
+      }
+      .completed-slide img {
+        display: block;
+        width: 100%;
+        height: min(55vh, 440px);
+        height: min(55dvh, 440px);
+        object-fit: contain;
+      }
+      .completed-controls,
+      .completed-dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 14px;
+        flex-wrap: wrap;
+      }
+      .completed-controls button {
+        background: #fff;
+        color: #182c49;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 8px 16px;
+        cursor: pointer;
+        font: inherit;
+      }
+      .completed-carousel {
+        position: relative;
+        --completed-height: min(55vh, 440px);
+        --completed-height: min(55dvh, 440px);
+      }
+      .completed-controls [data-prev],
+      .completed-controls [data-next] {
+        position: absolute;
+        top: calc(var(--completed-height) / 2);
+        transform: translateY(-50%);
+        z-index: 2;
+        background: rgba(255, 255, 255, 0.94);
+        padding: 8px 12px;
+      }
+      .completed-controls [data-prev] {
+        left: 8px;
+      }
+      .completed-controls [data-next] {
+        right: 8px;
+      }
+      .completed-dots button {
+        width: 12px;
+        height: 12px;
+        border: 1px solid #64748b;
+        border-radius: 50%;
+        background: #fff;
+        padding: 0;
+        cursor: pointer;
+      }
+      .completed-dots button[aria-current="true"] {
+        background: #182c49;
+      }
+      .completed-carousel button:focus-visible {
+        outline: 2px solid #182c49;
+        outline-offset: 3px;
+      }
+    </style>
+
+    <!-- SEARCH ENGINE AND SOCIAL SHARING METADATA -->
+    <link
+      rel="canonical"
+      href="https://www.hebuildsbathrooms.com/bathroom.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HeBuilds LLC" />
+    <meta
+      property="og:title"
+      content="Bathroom Remodeling Gallery | HeBuilds LLC"
+    />
+    <meta
+      property="og:description"
+      content="Explore finished bathroom remodeling projects by HeBuilds LLC in Greater Cincinnati."
+    />
+    <meta
+      property="og:url"
+      content="https://www.hebuildsbathrooms.com/bathroom.html"
+    />
+    <meta
+      property="og:image"
+      content="https://www.hebuildsbathrooms.com/assets/quality-bathroom/img_2457.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HomeAndConstructionBusiness",
+        "@id": "https://www.hebuildsbathrooms.com/#business",
+        "name": "HeBuilds LLC",
+        "url": "https://www.hebuildsbathrooms.com/",
+        "telephone": "+1-513-500-6096",
+        "email": "hebuildsllc@gmail.com",
+        "areaServed": [
+          {
+            "@type": "AdministrativeArea",
+            "name": "Butler County, Ohio"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Clermont County, Ohio"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Hamilton County, Ohio"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Warren County, Ohio"
+          }
+        ],
+        "image": "https://www.hebuildsbathrooms.com/assets/quality-bathroom/img_2457.jpg",
+        "description": "HeBuilds LLC specializes in full and half bathroom remodeling in Butler, Clermont, Hamilton and Warren counties, Ohio. Request a free quote.",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Bathroom remodeling services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Full Bathroom Remodeling",
+                "provider": {
+                  "@id": "https://www.hebuildsbathrooms.com/#business"
+                }
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Half Bathroom Remodeling",
+                "provider": {
+                  "@id": "https://www.hebuildsbathrooms.com/#business"
+                }
+              }
+            }
+          ]
+        }
+      }
     </script>
-      <script>
-      function openMenu() { document.body.classList.add('menu--open'); document.querySelector('[aria-controls="mobile-menu"]').setAttribute('aria-expanded', 'true'); }
-      function closeMenu() { document.body.classList.remove('menu--open'); document.querySelector('[aria-controls="mobile-menu"]').setAttribute('aria-expanded', 'false'); }
-      document.addEventListener('keydown', function(event) { if (event.key === 'Escape') closeMenu(); });
-      </script>
+    <script>
+      function openMenu() {
+        document.body.classList.add("menu--open");
+        document
+          .querySelector('[aria-controls="mobile-menu"]')
+          .setAttribute("aria-expanded", "true");
+      }
+      function closeMenu() {
+        document.body.classList.remove("menu--open");
+        document
+          .querySelector('[aria-controls="mobile-menu"]')
+          .setAttribute("aria-expanded", "false");
+      }
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeMenu();
+      });
+    </script>
   </head>
 
   <body>
@@ -354,11 +588,7 @@
         <div class="row nav__row">
           <!-- COMPANY BRANDING -->
 
-          <a
-            href="./"
-            class="nav__brand"
-            aria-label="HeBuilds LLC home"
-          >
+          <a href="./" class="nav__brand" aria-label="HeBuilds LLC home">
             <img
               class="nav__logo"
               src="assets/logo-silver.svg"
@@ -393,7 +623,9 @@
             </li>
 
             <li class="nav__item">
-              <a href="bathroom.html" class="nav__link" aria-current="page">Gallery</a>
+              <a href="bathroom.html" class="nav__link" aria-current="page"
+                >Gallery</a
+              >
             </li>
 
             <li class="nav__item">
@@ -455,17 +687,26 @@
         </button>
 
         <div class="modal__links">
-          <a href="./" class="modal__link" onclick="closeMenu()">
-            Home
-          </a>
+          <a href="./" class="modal__link" onclick="closeMenu()"> Home </a>
 
           <a href="index.html#about" class="modal__link" onclick="closeMenu()">
             About Us
           </a>
 
-          <a href="index.html#services" class="modal__link" onclick="closeMenu()">Bathrooms</a>
+          <a
+            href="index.html#services"
+            class="modal__link"
+            onclick="closeMenu()"
+            >Bathrooms</a
+          >
 
-          <a href="bathroom.html" class="modal__link" aria-current="page" onclick="closeMenu()">Gallery</a>
+          <a
+            href="bathroom.html"
+            class="modal__link"
+            aria-current="page"
+            onclick="closeMenu()"
+            >Gallery</a
+          >
 
           <a
             href="index.html#testimonials"
@@ -493,10 +734,21 @@
     <main>
       <section class="hero">
         <div class="container">
-          <div class="row" style="text-align: center;">
-            <p class="section__eyebrow" style="color: #e0e7f0; margin-bottom: 12px;">REAL BATHROOMS. REAL TRANSFORMATIONS.</p>
-            <h1 style="font-size: clamp(32px, 5vw, 48px); color: #fff;">Discover What's Possible for Your Bathroom.</h1>
-            <p style="max-width: 680px; margin: 18px auto 0; color: #e0e7f0;">Explore our bathroom transformations and see how quality craftsmanship, thoughtful design, and attention to detail can bring your vision to life.</p>
+          <div class="row" style="text-align: center">
+            <p
+              class="section__eyebrow"
+              style="color: #e0e7f0; margin-bottom: 12px"
+            >
+              REAL BATHROOMS. REAL TRANSFORMATIONS.
+            </p>
+            <h1 style="font-size: clamp(32px, 5vw, 48px); color: #fff">
+              Discover What's Possible for Your Bathroom.
+            </h1>
+            <p style="max-width: 680px; margin: 18px auto 0; color: #e0e7f0">
+              Explore our bathroom transformations and see how quality
+              craftsmanship, thoughtful design, and attention to detail can
+              bring your vision to life.
+            </p>
           </div>
         </div>
       </section>
@@ -504,47 +756,490 @@
         <div class="container">
           <div class="row">
             <div class="gallery__comparisons">
-              <div class="gallery__pair"><figure><a href="assets/quality-bathroom/img_2462.JPG" target="_blank" rel="noopener"><img src="assets/quality-bathroom/img_2462.JPG" alt="Bathroom before remodeling" loading="lazy" /></a><figcaption>Before</figcaption></figure><figure><a href="assets/quality-bathroom/img_2457.jpg" target="_blank" rel="noopener"><img src="assets/quality-bathroom/img_2457.jpg" alt="Bathroom after remodeling" loading="lazy" /></a><figcaption>After</figcaption></figure></div>
-              <div class="gallery__pair"><figure><a href="assets/quality-bathroom/img_2464.JPG" target="_blank" rel="noopener"><img src="assets/quality-bathroom/img_2464.JPG" alt="Bathroom before remodeling" loading="lazy" /></a><figcaption>Before</figcaption></figure><figure><a href="assets/quality-bathroom/img_2458.jpg" target="_blank" rel="noopener"><img src="assets/quality-bathroom/img_2458.jpg" alt="Bathroom after remodeling" loading="lazy" /></a><figcaption>After</figcaption></figure></div>
-              <div class="gallery__pair"><figure><a href="assets/full-bathroom/IMG_0151.JPG" target="_blank" rel="noopener"><img src="assets/full-bathroom/IMG_0151.JPG" alt="Bathroom before remodeling" loading="lazy" /></a><figcaption>Before</figcaption></figure><figure><a href="assets/quality-bathroom/IMG_0302.jpeg" target="_blank" rel="noopener"><img src="assets/quality-bathroom/IMG_0302.jpeg" alt="Bathroom after remodeling" loading="lazy" /></a><figcaption>After</figcaption></figure></div>
-              <div class="gallery__pair"><figure><a href="assets/full-bathroom/IMG_0152.JPG" target="_blank" rel="noopener"><img src="assets/full-bathroom/IMG_0152.JPG" alt="Bathroom before remodeling" loading="lazy" /></a><figcaption>Before</figcaption></figure><figure><a href="assets/full-bathroom/IMG_0016.jpeg" target="_blank" rel="noopener"><img src="assets/full-bathroom/IMG_0016.jpeg" alt="Bathroom after remodeling" loading="lazy" /></a><figcaption>After</figcaption></figure></div>
-              <div class="gallery__pair"><figure><a href="assets/full-bathroom/IMG_0155.JPG" target="_blank" rel="noopener"><img src="assets/full-bathroom/IMG_0155.JPG" alt="Bathroom before remodeling" loading="lazy" /></a><figcaption>Before</figcaption></figure><figure><a href="assets/quality-bathroom/img_0305.jpeg" target="_blank" rel="noopener"><img src="assets/quality-bathroom/img_0305.jpeg" alt="Bathroom after remodeling" loading="lazy" /></a><figcaption>After</figcaption></figure></div>
-              <div class="gallery__pair"><figure><a href="assets/full-bathroom/IMG_0156.JPG" target="_blank" rel="noopener"><img src="assets/full-bathroom/IMG_0156.JPG" alt="Bathroom before remodeling" loading="lazy" /></a><figcaption>Before</figcaption></figure><figure><a href="assets/full-bathroom/IMG_0022.jpeg" target="_blank" rel="noopener"><img src="assets/full-bathroom/IMG_0022.jpeg" alt="Bathroom after remodeling" loading="lazy" /></a><figcaption>After</figcaption></figure></div>
-              <div class="gallery__pair"><figure><a href="assets/full-bathroom/IMG_2656.PNG" target="_blank" rel="noopener"><img src="assets/full-bathroom/IMG_2656.PNG" alt="Bathroom before remodeling" loading="lazy" /></a><figcaption>Before</figcaption></figure><figure><a href="assets/full-bathroom/IMG_2664.PNG" target="_blank" rel="noopener"><img src="assets/full-bathroom/IMG_2664.PNG" alt="Bathroom after remodeling" loading="lazy" /></a><figcaption>After</figcaption></figure></div>
-              <div class="gallery__pair"><figure><a href="assets/full-bathroom/IMG_2658.PNG" target="_blank" rel="noopener"><img src="assets/full-bathroom/IMG_2658.PNG" alt="Bathroom before remodeling" loading="lazy" /></a><figcaption>Before</figcaption></figure><figure><a href="assets/full-bathroom/IMG_2663.PNG" target="_blank" rel="noopener"><img src="assets/full-bathroom/IMG_2663.PNG" alt="Bathroom after remodeling" loading="lazy" /></a><figcaption>After</figcaption></figure></div>
-              <div class="gallery__pair"><figure><a href="assets/half-bathroom/half-bath-5.JPG" target="_blank" rel="noopener"><img src="assets/half-bathroom/half-bath-5.JPG" alt="Bathroom before remodeling" loading="lazy" /></a><figcaption>Before</figcaption></figure><figure><a href="assets/half-bathroom/half-bath-4.jpeg" target="_blank" rel="noopener"><img src="assets/half-bathroom/half-bath-4.jpeg" alt="Bathroom after remodeling" loading="lazy" /></a><figcaption>After</figcaption></figure></div>
-              <div class="gallery__pair"><figure><a href="assets/half-bathroom/half-bath-6.JPG" target="_blank" rel="noopener"><img src="assets/half-bathroom/half-bath-6.JPG" alt="Bathroom before remodeling" loading="lazy" /></a><figcaption>Before</figcaption></figure><figure><a href="assets/half-bathroom/half-bath-1.jpeg" target="_blank" rel="noopener"><img src="assets/half-bathroom/half-bath-1.jpeg" alt="Bathroom after remodeling" loading="lazy" /></a><figcaption>After</figcaption></figure></div>
-              <div class="gallery__pair"><figure><a href="assets/half-bathroom/half-bath-before-1.JPG" target="_blank" rel="noopener"><img src="assets/half-bathroom/half-bath-before-1.JPG" alt="Bathroom before remodeling" loading="lazy" /></a><figcaption>Before</figcaption></figure><figure><a href="assets/half-bathroom/half-bath-3.jpeg" target="_blank" rel="noopener"><img src="assets/half-bathroom/half-bath-3.jpeg" alt="Bathroom after remodeling" loading="lazy" /></a><figcaption>After</figcaption></figure></div>
+              <div class="gallery__pair">
+                <figure>
+                  <a
+                    href="assets/quality-bathroom/img_2462.JPG"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/quality-bathroom/img_2462.JPG"
+                      alt="Bathroom before remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>Before</figcaption>
+                </figure>
+                <figure>
+                  <a
+                    href="assets/quality-bathroom/img_2457.jpg"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/quality-bathroom/img_2457.jpg"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>After</figcaption>
+                </figure>
+              </div>
+              <div class="gallery__pair">
+                <figure>
+                  <a
+                    href="assets/quality-bathroom/img_2464.JPG"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/quality-bathroom/img_2464.JPG"
+                      alt="Bathroom before remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>Before</figcaption>
+                </figure>
+                <figure>
+                  <a
+                    href="assets/quality-bathroom/img_2458.jpg"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/quality-bathroom/img_2458.jpg"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>After</figcaption>
+                </figure>
+              </div>
+              <div class="gallery__pair">
+                <figure>
+                  <a
+                    href="assets/full-bathroom/IMG_0151.JPG"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/full-bathroom/IMG_0151.JPG"
+                      alt="Bathroom before remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>Before</figcaption>
+                </figure>
+                <figure>
+                  <a
+                    href="assets/quality-bathroom/IMG_0302.jpeg"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/quality-bathroom/IMG_0302.jpeg"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>After</figcaption>
+                </figure>
+              </div>
+              <div class="gallery__pair">
+                <figure>
+                  <a
+                    href="assets/full-bathroom/IMG_0152.JPG"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/full-bathroom/IMG_0152.JPG"
+                      alt="Bathroom before remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>Before</figcaption>
+                </figure>
+                <figure>
+                  <a
+                    href="assets/full-bathroom/IMG_0016.jpeg"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/full-bathroom/IMG_0016.jpeg"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>After</figcaption>
+                </figure>
+              </div>
+              <div class="gallery__pair">
+                <figure>
+                  <a
+                    href="assets/full-bathroom/IMG_0155.JPG"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/full-bathroom/IMG_0155.JPG"
+                      alt="Bathroom before remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>Before</figcaption>
+                </figure>
+                <figure>
+                  <a
+                    href="assets/quality-bathroom/img_0305.jpeg"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/quality-bathroom/img_0305.jpeg"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>After</figcaption>
+                </figure>
+              </div>
+              <div class="gallery__pair">
+                <figure>
+                  <a
+                    href="assets/full-bathroom/IMG_0156.JPG"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/full-bathroom/IMG_0156.JPG"
+                      alt="Bathroom before remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>Before</figcaption>
+                </figure>
+                <figure>
+                  <a
+                    href="assets/full-bathroom/IMG_0022.jpeg"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/full-bathroom/IMG_0022.jpeg"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>After</figcaption>
+                </figure>
+              </div>
+              <div class="gallery__pair">
+                <figure>
+                  <a
+                    href="assets/full-bathroom/IMG_2656.PNG"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/full-bathroom/IMG_2656.PNG"
+                      alt="Bathroom before remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>Before</figcaption>
+                </figure>
+                <figure>
+                  <a
+                    href="assets/full-bathroom/IMG_2664.PNG"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/full-bathroom/IMG_2664.PNG"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>After</figcaption>
+                </figure>
+              </div>
+              <div class="gallery__pair">
+                <figure>
+                  <a
+                    href="assets/full-bathroom/IMG_2658.PNG"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/full-bathroom/IMG_2658.PNG"
+                      alt="Bathroom before remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>Before</figcaption>
+                </figure>
+                <figure>
+                  <a
+                    href="assets/full-bathroom/IMG_2663.PNG"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/full-bathroom/IMG_2663.PNG"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>After</figcaption>
+                </figure>
+              </div>
+              <div class="gallery__pair">
+                <figure>
+                  <a
+                    href="assets/half-bathroom/half-bath-5.JPG"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/half-bathroom/half-bath-5.JPG"
+                      alt="Bathroom before remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>Before</figcaption>
+                </figure>
+                <figure>
+                  <a
+                    href="assets/half-bathroom/half-bath-4.jpeg"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/half-bathroom/half-bath-4.jpeg"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>After</figcaption>
+                </figure>
+              </div>
+              <div class="gallery__pair">
+                <figure>
+                  <a
+                    href="assets/half-bathroom/half-bath-6.JPG"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/half-bathroom/half-bath-6.JPG"
+                      alt="Bathroom before remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>Before</figcaption>
+                </figure>
+                <figure>
+                  <a
+                    href="assets/half-bathroom/half-bath-1.jpeg"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/half-bathroom/half-bath-1.jpeg"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>After</figcaption>
+                </figure>
+              </div>
+              <div class="gallery__pair">
+                <figure>
+                  <a
+                    href="assets/half-bathroom/half-bath-before-1.JPG"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/half-bathroom/half-bath-before-1.JPG"
+                      alt="Bathroom before remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>Before</figcaption>
+                </figure>
+                <figure>
+                  <a
+                    href="assets/half-bathroom/half-bath-3.jpeg"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/half-bathroom/half-bath-3.jpeg"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>After</figcaption>
+                </figure>
+              </div>
             </div>
-            <h2 class="gallery__extra-heading" id="completed-heading">Remodeled Bathroom Gallery</h2>
-            <div class="completed-carousel" aria-labelledby="completed-heading" role="region">
+            <h2 class="gallery__extra-heading" id="completed-heading">
+              Remodeled Bathroom Gallery
+            </h2>
+            <div
+              class="completed-carousel"
+              aria-labelledby="completed-heading"
+              role="region"
+            >
               <div class="completed-photos">
-              <figure class="completed-slide"><a href="assets/quality-bathroom/img_0018.jpeg" target="_blank" rel="noopener"><img src="assets/quality-bathroom/img_0018.jpeg" alt="Bathroom after remodeling" loading="lazy" /></a></figure>
-              <figure class="completed-slide" hidden><a href="assets/quality-bathroom/img_0304.jpeg" target="_blank" rel="noopener"><img src="assets/quality-bathroom/img_0304.jpeg" alt="Bathroom after remodeling" loading="lazy" /></a></figure>
-              <figure class="completed-slide" hidden><a href="assets/quality-bathroom/img_0305.jpeg" target="_blank" rel="noopener"><img src="assets/quality-bathroom/img_0305.jpeg" alt="Bathroom after remodeling" loading="lazy" /></a></figure>
-              <figure class="completed-slide" hidden><a href="assets/quality-bathroom/img_2460.jpg" target="_blank" rel="noopener"><img src="assets/quality-bathroom/img_2460.jpg" alt="Bathroom after remodeling" loading="lazy" /></a></figure>
-              <figure class="completed-slide" hidden><a href="assets/quality-bathroom/img_2461.jpg" target="_blank" rel="noopener"><img src="assets/quality-bathroom/img_2461.jpg" alt="Bathroom after remodeling" loading="lazy" /></a></figure>
-              <figure class="completed-slide" hidden><a href="assets/full-bathroom/IMG_0014.jpeg" target="_blank" rel="noopener"><img src="assets/full-bathroom/IMG_0014.jpeg" alt="Bathroom after remodeling" loading="lazy" /></a></figure>
-              <figure class="completed-slide" hidden><a href="assets/full-bathroom/IMG_0017.jpeg" target="_blank" rel="noopener"><img src="assets/full-bathroom/IMG_0017.jpeg" alt="Bathroom after remodeling" loading="lazy" /></a></figure>
-              <figure class="completed-slide" hidden><a href="assets/full-bathroom/IMG_0019.jpeg" target="_blank" rel="noopener"><img src="assets/full-bathroom/IMG_0019.jpeg" alt="Bathroom after remodeling" loading="lazy" /></a></figure>
-              <figure class="completed-slide" hidden><a href="assets/full-bathroom/IMG_0020.jpeg" target="_blank" rel="noopener"><img src="assets/full-bathroom/IMG_0020.jpeg" alt="Bathroom after remodeling" loading="lazy" /></a></figure>
-              <figure class="completed-slide" hidden><a href="assets/full-bathroom/IMG_2657.PNG" target="_blank" rel="noopener"><img src="assets/full-bathroom/IMG_2657.PNG" alt="Bathroom after remodeling" loading="lazy" /></a></figure>
-              <figure class="completed-slide" hidden><a href="assets/full-bathroom/IMG_2659.PNG" target="_blank" rel="noopener"><img src="assets/full-bathroom/IMG_2659.PNG" alt="Bathroom after remodeling" loading="lazy" /></a></figure>
-              <figure class="completed-slide" hidden><a href="assets/full-bathroom/IMG_2660.PNG" target="_blank" rel="noopener"><img src="assets/full-bathroom/IMG_2660.PNG" alt="Bathroom after remodeling" loading="lazy" /></a></figure>
-              <figure class="completed-slide" hidden><a href="assets/full-bathroom/IMG_2661.PNG" target="_blank" rel="noopener"><img src="assets/full-bathroom/IMG_2661.PNG" alt="Bathroom after remodeling" loading="lazy" /></a></figure>
-              <figure class="completed-slide" hidden><a href="assets/full-bathroom/IMG_2662.PNG" target="_blank" rel="noopener"><img src="assets/full-bathroom/IMG_2662.PNG" alt="Bathroom after remodeling" loading="lazy" /></a></figure>
-              <figure class="completed-slide" hidden><a href="assets/half-bathroom/half-bath-8.jpeg" target="_blank" rel="noopener"><img src="assets/half-bathroom/half-bath-8.jpeg" alt="Bathroom after remodeling" loading="lazy" /></a></figure>
+                <figure class="completed-slide">
+                  <a
+                    href="assets/quality-bathroom/img_0018.jpeg"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/quality-bathroom/img_0018.jpeg"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                </figure>
+                <figure class="completed-slide" hidden>
+                  <a
+                    href="assets/quality-bathroom/img_0304.jpeg"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/quality-bathroom/img_0304.jpeg"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                </figure>
+                <figure class="completed-slide" hidden>
+                  <a
+                    href="assets/quality-bathroom/img_0305.jpeg"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/quality-bathroom/img_0305.jpeg"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                </figure>
+                <figure class="completed-slide" hidden>
+                  <a
+                    href="assets/quality-bathroom/img_2460.jpg"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/quality-bathroom/img_2460.jpg"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                </figure>
+                <figure class="completed-slide" hidden>
+                  <a
+                    href="assets/quality-bathroom/img_2461.jpg"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/quality-bathroom/img_2461.jpg"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                </figure>
+                <figure class="completed-slide" hidden>
+                  <a
+                    href="assets/full-bathroom/IMG_0014.jpeg"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/full-bathroom/IMG_0014.jpeg"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                </figure>
+                <figure class="completed-slide" hidden>
+                  <a
+                    href="assets/full-bathroom/IMG_0017.jpeg"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/full-bathroom/IMG_0017.jpeg"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                </figure>
+                <figure class="completed-slide" hidden>
+                  <a
+                    href="assets/full-bathroom/IMG_0019.jpeg"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/full-bathroom/IMG_0019.jpeg"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                </figure>
+                <figure class="completed-slide" hidden>
+                  <a
+                    href="assets/full-bathroom/IMG_0020.jpeg"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/full-bathroom/IMG_0020.jpeg"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                </figure>
+                <figure class="completed-slide" hidden>
+                  <a
+                    href="assets/full-bathroom/IMG_2657.PNG"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/full-bathroom/IMG_2657.PNG"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                </figure>
+                <figure class="completed-slide" hidden>
+                  <a
+                    href="assets/full-bathroom/IMG_2659.PNG"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/full-bathroom/IMG_2659.PNG"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                </figure>
+                <figure class="completed-slide" hidden>
+                  <a
+                    href="assets/full-bathroom/IMG_2660.PNG"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/full-bathroom/IMG_2660.PNG"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                </figure>
+                <figure class="completed-slide" hidden>
+                  <a
+                    href="assets/full-bathroom/IMG_2661.PNG"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/full-bathroom/IMG_2661.PNG"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                </figure>
+                <figure class="completed-slide" hidden>
+                  <a
+                    href="assets/full-bathroom/IMG_2662.PNG"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/full-bathroom/IMG_2662.PNG"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                </figure>
+                <figure class="completed-slide" hidden>
+                  <a
+                    href="assets/half-bathroom/half-bath-8.jpeg"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/half-bathroom/half-bath-8.jpeg"
+                      alt="Bathroom after remodeling"
+                      loading="lazy"
+                  /></a>
+                </figure>
               </div>
               <div class="completed-controls">
-                <button type="button" data-prev aria-label="Previous photograph">&#10094;</button>
-                <button type="button" data-toggle aria-label="Pause slideshow">Pause</button>
-                <button type="button" data-next aria-label="Next photograph">&#10095;</button>
+                <button
+                  type="button"
+                  data-prev
+                  aria-label="Previous photograph"
+                >
+                  &#10094;
+                </button>
+                <button type="button" data-toggle aria-label="Pause slideshow">
+                  Pause
+                </button>
+                <button type="button" data-next aria-label="Next photograph">
+                  &#10095;
+                </button>
               </div>
               <div class="completed-dots" aria-label="Choose photograph"></div>
             </div>
             <div class="testimonials__cta">
               <h3>Ready to Transform Your Bathroom?</h3>
-              <a href="index.html#quote" class="button button--primary">Request a Free Quote</a>
+              <a href="index.html#quote" class="button button--primary"
+                >Request a Free Quote</a
+              >
             </div>
           </div>
         </div>
@@ -561,17 +1256,13 @@
           <!-- COMPANY INFORMATION -->
 
           <div class="footer__column footer__company">
-            <a
-              href="./"
-              class="footer__logo"
-              aria-label="HeBuilds LLC home"
-            >
+            <a href="./" class="footer__logo" aria-label="HeBuilds LLC home">
               <img src="assets/logo-silver.svg" alt="HeBuilds LLC" />
             </a>
 
             <p>
-              HeBuilds LLC provides bathroom remodeling services
-              for homeowners throughout Greater Cincinnati.
+              HeBuilds LLC provides bathroom remodeling services for homeowners
+              throughout Greater Cincinnati.
             </p>
           </div>
 
@@ -593,7 +1284,7 @@
             </ul>
           </div>
 
-<!-- CONTACT -->
+          <!-- CONTACT -->
 
           <div class="footer__column">
             <h3>Contact Us</h3>
@@ -620,23 +1311,42 @@
         <details id="service-areas" class="footer__areas">
           <summary>Service Areas</summary>
           <div class="footer__areas-grid">
-              <p style="grid-column: 1 / -1; text-align: center;">Proudly serving Butler, Clermont, Hamilton and Warren counties in Southwest Ohio.</p>
-              <div>
-                <h3>Butler County, Ohio</h3>
-                <p>Fairfield, Fairfield Township, Hamilton, Liberty Township, Monroe, and West Chester Township.</p>
-              </div>
-              <div>
-                <h3>Clermont County, Ohio</h3>
-                <p>Amelia, Batavia, Batavia Township, Loveland, Miami Township, and Milford.</p>
-              </div>
-              <div>
-                <h3>Hamilton County, Ohio</h3>
-                <p>Anderson Township, Blue Ash, Cincinnati, Colerain Township, Delhi Township, Green Township, Harrison, Indian Hill, Loveland, Madeira, Mariemont, Miami Township, Montgomery, Norwood, Sharonville, Springfield Township, Sycamore Township, Symmes Township, Whitewater Township, Wyoming, and surrounding communities.</p>
-              </div>
-              <div>
-                <h3>Warren County, Ohio</h3>
-                <p>Deerfield Township, Landen, Lebanon, Maineville, Mason, and South Lebanon.</p>
-              </div>
+            <p style="grid-column: 1 / -1; text-align: center">
+              Proudly serving Butler, Clermont, Hamilton and Warren counties in
+              Southwest Ohio.
+            </p>
+            <div>
+              <h3>Butler County, Ohio</h3>
+              <p>
+                Fairfield, Fairfield Township, Hamilton, Liberty Township,
+                Monroe, and West Chester Township.
+              </p>
+            </div>
+            <div>
+              <h3>Clermont County, Ohio</h3>
+              <p>
+                Amelia, Batavia, Batavia Township, Loveland, Miami Township, and
+                Milford.
+              </p>
+            </div>
+            <div>
+              <h3>Hamilton County, Ohio</h3>
+              <p>
+                Anderson Township, Blue Ash, Cincinnati, Colerain Township,
+                Delhi Township, Green Township, Harrison, Indian Hill, Loveland,
+                Madeira, Mariemont, Miami Township, Montgomery, Norwood,
+                Sharonville, Springfield Township, Sycamore Township, Symmes
+                Township, Whitewater Township, Wyoming, and surrounding
+                communities.
+              </p>
+            </div>
+            <div>
+              <h3>Warren County, Ohio</h3>
+              <p>
+                Deerfield Township, Landen, Lebanon, Maineville, Mason, and
+                South Lebanon.
+              </p>
+            </div>
           </div>
         </details>
 
@@ -651,31 +1361,54 @@
     ======================================== -->
     <script>
       (() => {
-        const root = document.querySelector('.completed-carousel');
-        const slides = Array.from(root.querySelectorAll('.completed-slide'));
-        const toggle = root.querySelector('[data-toggle]');
+        const root = document.querySelector(".completed-carousel");
+        const slides = Array.from(root.querySelectorAll(".completed-slide"));
+        const toggle = root.querySelector("[data-toggle]");
         const dots = slides.map((_, i) => {
-          const b = document.createElement('button');
-          b.type = 'button'; b.setAttribute('aria-label', `Show photograph ${i + 1}`);
-          b.addEventListener('click', () => { show(i); restart(); });
-          root.querySelector('.completed-dots').append(b); return b;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.setAttribute("aria-label", `Show photograph ${i + 1}`);
+          b.addEventListener("click", () => {
+            show(i);
+            restart();
+          });
+          root.querySelector(".completed-dots").append(b);
+          return b;
         });
-        let current = 0, timer;
-        let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let current = 0,
+          timer;
+        let playing = !window.matchMedia("(prefers-reduced-motion: reduce)")
+          .matches;
         function show(i) {
           current = (i + slides.length) % slides.length;
-          slides.forEach((slide, j) => { slide.hidden = j !== current; dots[j].setAttribute('aria-current', String(j === current)); });
+          slides.forEach((slide, j) => {
+            slide.hidden = j !== current;
+            dots[j].setAttribute("aria-current", String(j === current));
+          });
         }
         function restart() {
           clearInterval(timer);
-          toggle.textContent = playing ? 'Pause' : 'Play';
-          toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+          toggle.textContent = playing ? "Pause" : "Play";
+          toggle.setAttribute(
+            "aria-label",
+            playing ? "Pause slideshow" : "Play slideshow",
+          );
           if (playing) timer = setInterval(() => show(current + 1), 5000);
         }
-        root.querySelector('[data-prev]').addEventListener('click', () => { show(current - 1); restart(); });
-        root.querySelector('[data-next]').addEventListener('click', () => { show(current + 1); restart(); });
-        toggle.addEventListener('click', () => { playing = !playing; restart(); });
-        show(0); restart();
+        root.querySelector("[data-prev]").addEventListener("click", () => {
+          show(current - 1);
+          restart();
+        });
+        root.querySelector("[data-next]").addEventListener("click", () => {
+          show(current + 1);
+          restart();
+        });
+        toggle.addEventListener("click", () => {
+          playing = !playing;
+          restart();
+        });
+        show(0);
+        restart();
       })();
     </script>
   </body>

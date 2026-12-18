@@ -207,93 +207,207 @@
       }
 
       /* Bathroom services slideshow */
-      .compare-slideshow { width: 100%; max-width: 900px; margin: 0 auto; }
-      .compare-slides { position: relative; aspect-ratio: 3 / 2; max-height: 540px; overflow: hidden; background: #182c49; border-radius: 8px; }
-      .compare-slide { position: absolute; inset: 0; width: 100%; height: 100%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; opacity: 0; transition: opacity .65s ease; pointer-events: none; }
-      .compare-slide.is-active { opacity: 1; pointer-events: auto; }
-      .compare-slide figure { margin: 0; min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0,1fr) auto; }
-      .compare-slide img { display: block; width: 100%; height: 100%; object-fit: contain; background: #f4f5f7; }
-      .compare-slide figcaption { color: #475569; background: #f8fafc; text-align: center; font-size: clamp(11px, 1.5vw, 13px); padding: 5px 3px; font-weight: 500; }
-      #services .services__grid { grid-template-columns: minmax(0, 900px); }
-      .compare-prev, .compare-next { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,.65); color: white; border: 0; border-radius: 50%; width: 42px; height: 42px; cursor: pointer; z-index: 2; }
-      .compare-prev { left: 10px; } .compare-next { right: 10px; }
-      .compare-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 12px 6px; }
-      .compare-toggle { background: #182c49; color: white; border: 0; border-radius: 4px; padding: 8px 12px; cursor: pointer; }
-      .compare-dots { display: flex; flex-wrap: wrap; justify-content: center; }
-      .compare-dot { width: 24px; height: 24px; display: grid; place-items: center; border: 0; background: transparent; cursor: pointer; }
-      .compare-dot::after { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #9ca3af; }
-      .compare-dot[aria-current="true"]::after { background: #182c49; }
-      .compare-slideshow button:focus-visible { outline: 2px solid #3478bd; outline-offset: 2px; }
-      @media (prefers-reduced-motion: reduce) { .compare-slide { transition: none; } }
-    </style>
-  
-    <!-- SEARCH ENGINE AND SOCIAL SHARING METADATA -->
-    <link rel="canonical" href="https://haney-code.github.io/hebuilds-llc/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="HeBuilds LLC" />
-    <meta property="og:title" content="Bathroom Remodeling in Greater Cincinnati | HeBuilds LLC" />
-    <meta property="og:description" content="HeBuilds LLC specializes in full and half bathroom remodeling in Butler, Clermont, Hamilton and Warren counties, Ohio. Request a free quote." />
-    <meta property="og:url" content="https://haney-code.github.io/hebuilds-llc/" />
-    <meta property="og:image" content="https://haney-code.github.io/hebuilds-llc/assets/quality-bathroom/img_2457.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
-  "@id": "https://haney-code.github.io/hebuilds-llc/#business",
-  "name": "HeBuilds LLC",
-  "url": "https://haney-code.github.io/hebuilds-llc/",
-  "telephone": "+1-513-500-6096",
-  "email": "hebuildsllc@gmail.com",
-  "areaServed": [
-    {
-      "@type": "AdministrativeArea",
-      "name": "Butler County, Ohio"
-    },
-    {
-      "@type": "AdministrativeArea",
-      "name": "Clermont County, Ohio"
-    },
-    {
-      "@type": "AdministrativeArea",
-      "name": "Hamilton County, Ohio"
-    },
-    {
-      "@type": "AdministrativeArea",
-      "name": "Warren County, Ohio"
-    }
-  ],
-  "image": "https://haney-code.github.io/hebuilds-llc/assets/quality-bathroom/img_2457.jpg",
-  "description": "HeBuilds LLC specializes in full and half bathroom remodeling in Butler, Clermont, Hamilton and Warren counties, Ohio. Request a free quote.",
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Bathroom remodeling services",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Full Bathroom Remodeling",
-          "provider": {
-            "@id": "https://haney-code.github.io/hebuilds-llc/#business"
-          }
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Half Bathroom Remodeling",
-          "provider": {
-            "@id": "https://haney-code.github.io/hebuilds-llc/#business"
-          }
+      .compare-slideshow {
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .compare-slides {
+        position: relative;
+        aspect-ratio: 3 / 2;
+        max-height: 540px;
+        overflow: hidden;
+        background: #182c49;
+        border-radius: 8px;
+      }
+      .compare-slide {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        opacity: 0;
+        transition: opacity 0.65s ease;
+        pointer-events: none;
+      }
+      .compare-slide.is-active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .compare-slide figure {
+        margin: 0;
+        min-width: 0;
+        min-height: 0;
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto;
+      }
+      .compare-slide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #f4f5f7;
+      }
+      .compare-slide figcaption {
+        color: #475569;
+        background: #f8fafc;
+        text-align: center;
+        font-size: clamp(11px, 1.5vw, 13px);
+        padding: 5px 3px;
+        font-weight: 500;
+      }
+      #services .services__grid {
+        grid-template-columns: minmax(0, 900px);
+      }
+      .compare-prev,
+      .compare-next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.65);
+        color: white;
+        border: 0;
+        border-radius: 50%;
+        width: 42px;
+        height: 42px;
+        cursor: pointer;
+        z-index: 2;
+      }
+      .compare-prev {
+        left: 10px;
+      }
+      .compare-next {
+        right: 10px;
+      }
+      .compare-controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 6px;
+      }
+      .compare-toggle {
+        background: #182c49;
+        color: white;
+        border: 0;
+        border-radius: 4px;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      .compare-dots {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .compare-dot {
+        width: 24px;
+        height: 24px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+      .compare-dot::after {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #9ca3af;
+      }
+      .compare-dot[aria-current="true"]::after {
+        background: #182c49;
+      }
+      .compare-slideshow button:focus-visible {
+        outline: 2px solid #3478bd;
+        outline-offset: 2px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .compare-slide {
+          transition: none;
         }
       }
-    ]
-  }
-}
+    </style>
+
+    <!-- SEARCH ENGINE AND SOCIAL SHARING METADATA -->
+    <link rel="canonical" href="https://www.hebuildsbathrooms.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HeBuilds LLC" />
+    <meta
+      property="og:title"
+      content="Bathroom Remodeling in Greater Cincinnati | HeBuilds LLC"
+    />
+    <meta
+      property="og:description"
+      content="HeBuilds LLC specializes in full and half bathroom remodeling in Butler, Clermont, Hamilton and Warren counties, Ohio. Request a free quote."
+    />
+    <meta property="og:url" content="https://www.hebuildsbathrooms.com/" />
+    <meta
+      property="og:image"
+      content="https://www.hebuildsbathrooms.com/assets/quality-bathroom/img_2457.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HomeAndConstructionBusiness",
+        "@id": "https://www.hebuildsbathrooms.com/#business",
+        "name": "HeBuilds LLC",
+        "url": "https://www.hebuildsbathrooms.com/",
+        "telephone": "+1-513-500-6096",
+        "email": "hebuildsllc@gmail.com",
+        "areaServed": [
+          {
+            "@type": "AdministrativeArea",
+            "name": "Butler County, Ohio"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Clermont County, Ohio"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Hamilton County, Ohio"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Warren County, Ohio"
+          }
+        ],
+        "image": "https://www.hebuildsbathrooms.com/assets/quality-bathroom/img_2457.jpg",
+        "description": "HeBuilds LLC specializes in full and half bathroom remodeling in Butler, Clermont, Hamilton and Warren counties, Ohio. Request a free quote.",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Bathroom remodeling services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Full Bathroom Remodeling",
+                "provider": {
+                  "@id": "https://www.hebuildsbathrooms.com/#business"
+                }
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Half Bathroom Remodeling",
+                "provider": {
+                  "@id": "https://www.hebuildsbathrooms.com/#business"
+                }
+              }
+            }
+          ]
+        }
+      }
     </script>
-      <script src="script.js" defer></script>
+    <script src="script.js" defer></script>
   </head>
 
   <body>
@@ -324,11 +438,7 @@
         <div class="row nav__row">
           <!-- COMPANY BRANDING -->
 
-          <a
-            href="./"
-            class="nav__brand"
-            aria-label="HeBuilds LLC home"
-          >
+          <a href="./" class="nav__brand" aria-label="HeBuilds LLC home">
             <img
               class="nav__logo"
               src="assets/logo-silver.svg"
@@ -367,9 +477,7 @@
             </li>
 
             <li class="nav__item">
-              <a href="#testimonials" class="nav__link">
-                Testimonials
-              </a>
+              <a href="#testimonials" class="nav__link"> Testimonials </a>
             </li>
 
             <li class="nav__item">
@@ -377,9 +485,7 @@
             </li>
 
             <li class="nav__item">
-              <a href="#quote" class="nav__quote">
-                Request a Free Quote
-              </a>
+              <a href="#quote" class="nav__quote"> Request a Free Quote </a>
             </li>
           </ul>
 
@@ -425,23 +531,21 @@
         </button>
 
         <div class="modal__links">
-          <a href="./" class="modal__link" onclick="closeMenu()">
-            Home
-          </a>
+          <a href="./" class="modal__link" onclick="closeMenu()"> Home </a>
 
           <a href="#about" class="modal__link" onclick="closeMenu()">
             About Us
           </a>
 
-          <a href="#services" class="modal__link" onclick="closeMenu()">Bathrooms</a>
-
-          <a href="bathroom.html" class="modal__link" onclick="closeMenu()">Gallery</a>
-
-          <a
-            href="#testimonials"
-            class="modal__link"
-            onclick="closeMenu()"
+          <a href="#services" class="modal__link" onclick="closeMenu()"
+            >Bathrooms</a
           >
+
+          <a href="bathroom.html" class="modal__link" onclick="closeMenu()"
+            >Gallery</a
+          >
+
+          <a href="#testimonials" class="modal__link" onclick="closeMenu()">
             Testimonials
           </a>
 
@@ -471,7 +575,9 @@
             <div class="hero__content">
               <div class="hero__identity">
                 <h1>
-                  <small class="hero__seo-label">Greater Cincinnati Bathroom Remodeling</small>
+                  <small class="hero__seo-label"
+                    >Greater Cincinnati Bathroom Remodeling</small
+                  >
                   Beautiful Bathrooms.
                   <span>Built Around You.</span>
                 </h1>
@@ -479,7 +585,9 @@
 
               <p class="hero__description">
                 HeBuilds LLC helps Greater Cincinnati homeowners bring their
-                remodeling visions to life with full and half bathroom renovations across Butler, Clermont, Hamilton and Warren counties in Ohio.
+                remodeling visions to life with full and half bathroom
+                renovations across Butler, Clermont, Hamilton and Warren
+                counties in Ohio.
               </p>
 
               <div class="hero__actions">
@@ -520,9 +628,9 @@
 
               <p>
                 At HeBuilds LLC, we believe your home should reflect the way you
-                live. Whether you're updating a full bathroom or improving a half bath,
-                our goal is to deliver
-                workmanship you can appreciate for years to come.
+                live. Whether you're updating a full bathroom or improving a
+                half bath, our goal is to deliver workmanship you can appreciate
+                for years to come.
               </p>
 
               <p>
@@ -533,10 +641,13 @@
               </p>
 
               <p>
-                <strong style="color: #182c49; font-size: 1.2em; font-weight: 800;">Our family-centered approach</strong> also includes working alongside
-                trusted family partners who specialize in plumbing and
-                electrical services, helping bring different aspects of a
-                remodeling project together.
+                <strong
+                  style="color: #182c49; font-size: 1.2em; font-weight: 800"
+                  >Our family-centered approach</strong
+                >
+                also includes working alongside trusted family partners who
+                specialize in plumbing and electrical services, helping bring
+                different aspects of a remodeling project together.
               </p>
 
               <p class="about__closing">
@@ -589,8 +700,8 @@
               <h2>Our Bathroom Remodeling Services</h2>
 
               <p>
-                Explore our bathroom remodeling services designed
-                to improve the comfort, functionality, and beauty of your home.
+                Explore our bathroom remodeling services designed to improve the
+                comfort, functionality, and beauty of your home.
               </p>
             </div>
 
@@ -598,58 +709,238 @@
               <!-- BATHROOM REMODELING -->
 
               <article class="service__card">
-                <div class="compare-slideshow" role="region" aria-label="Bathroom project slideshow">
+                <div
+                  class="compare-slideshow"
+                  role="region"
+                  aria-label="Bathroom project slideshow"
+                >
                   <div class="compare-slides">
                     <div class="compare-slide is-active" aria-hidden="false">
-                      <figure><img src="assets/quality-bathroom/img_2462.JPG" alt="Before Remodeling — comparison 1" loading="lazy" /><figcaption>Before</figcaption></figure>
-                      <figure><img src="assets/quality-bathroom/img_2457.jpg" alt="After Remodeling — comparison 1" loading="lazy" /><figcaption>After</figcaption></figure>
+                      <figure>
+                        <img
+                          src="assets/quality-bathroom/img_2462.JPG"
+                          alt="Before Remodeling — comparison 1"
+                          loading="lazy"
+                        />
+                        <figcaption>Before</figcaption>
+                      </figure>
+                      <figure>
+                        <img
+                          src="assets/quality-bathroom/img_2457.jpg"
+                          alt="After Remodeling — comparison 1"
+                          loading="lazy"
+                        />
+                        <figcaption>After</figcaption>
+                      </figure>
                     </div>
                     <div class="compare-slide" aria-hidden="true">
-                      <figure><img src="assets/quality-bathroom/img_2464.JPG" alt="Before Remodeling — comparison 2" loading="lazy" /><figcaption>Before</figcaption></figure>
-                      <figure><img src="assets/quality-bathroom/img_2458.jpg" alt="After Remodeling — comparison 2" loading="lazy" /><figcaption>After</figcaption></figure>
+                      <figure>
+                        <img
+                          src="assets/quality-bathroom/img_2464.JPG"
+                          alt="Before Remodeling — comparison 2"
+                          loading="lazy"
+                        />
+                        <figcaption>Before</figcaption>
+                      </figure>
+                      <figure>
+                        <img
+                          src="assets/quality-bathroom/img_2458.jpg"
+                          alt="After Remodeling — comparison 2"
+                          loading="lazy"
+                        />
+                        <figcaption>After</figcaption>
+                      </figure>
                     </div>
                     <div class="compare-slide" aria-hidden="true">
-                      <figure><img src="assets/full-bathroom/IMG_0151.JPG" alt="Before Remodeling — comparison 3" loading="lazy" /><figcaption>Before</figcaption></figure>
-                      <figure><img src="assets/quality-bathroom/IMG_0302.jpeg" alt="After Remodeling — comparison 3" loading="lazy" /><figcaption>After</figcaption></figure>
+                      <figure>
+                        <img
+                          src="assets/full-bathroom/IMG_0151.JPG"
+                          alt="Before Remodeling — comparison 3"
+                          loading="lazy"
+                        />
+                        <figcaption>Before</figcaption>
+                      </figure>
+                      <figure>
+                        <img
+                          src="assets/quality-bathroom/IMG_0302.jpeg"
+                          alt="After Remodeling — comparison 3"
+                          loading="lazy"
+                        />
+                        <figcaption>After</figcaption>
+                      </figure>
                     </div>
                     <div class="compare-slide" aria-hidden="true">
-                      <figure><img src="assets/full-bathroom/IMG_0152.JPG" alt="Before Remodeling — comparison 4" loading="lazy" /><figcaption>Before</figcaption></figure>
-                      <figure><img src="assets/full-bathroom/IMG_0016.jpeg" alt="After Remodeling — comparison 4" loading="lazy" /><figcaption>After</figcaption></figure>
+                      <figure>
+                        <img
+                          src="assets/full-bathroom/IMG_0152.JPG"
+                          alt="Before Remodeling — comparison 4"
+                          loading="lazy"
+                        />
+                        <figcaption>Before</figcaption>
+                      </figure>
+                      <figure>
+                        <img
+                          src="assets/full-bathroom/IMG_0016.jpeg"
+                          alt="After Remodeling — comparison 4"
+                          loading="lazy"
+                        />
+                        <figcaption>After</figcaption>
+                      </figure>
                     </div>
                     <div class="compare-slide" aria-hidden="true">
-                      <figure><img src="assets/full-bathroom/IMG_0155.JPG" alt="Before Remodeling — comparison 5" loading="lazy" /><figcaption>Before</figcaption></figure>
-                      <figure><img src="assets/quality-bathroom/img_0305.jpeg" alt="After Remodeling — comparison 5" loading="lazy" /><figcaption>After</figcaption></figure>
+                      <figure>
+                        <img
+                          src="assets/full-bathroom/IMG_0155.JPG"
+                          alt="Before Remodeling — comparison 5"
+                          loading="lazy"
+                        />
+                        <figcaption>Before</figcaption>
+                      </figure>
+                      <figure>
+                        <img
+                          src="assets/quality-bathroom/img_0305.jpeg"
+                          alt="After Remodeling — comparison 5"
+                          loading="lazy"
+                        />
+                        <figcaption>After</figcaption>
+                      </figure>
                     </div>
                     <div class="compare-slide" aria-hidden="true">
-                      <figure><img src="assets/full-bathroom/IMG_0156.JPG" alt="Before Remodeling — comparison 6" loading="lazy" /><figcaption>Before</figcaption></figure>
-                      <figure><img src="assets/full-bathroom/IMG_0022.jpeg" alt="After Remodeling — comparison 6" loading="lazy" /><figcaption>After</figcaption></figure>
+                      <figure>
+                        <img
+                          src="assets/full-bathroom/IMG_0156.JPG"
+                          alt="Before Remodeling — comparison 6"
+                          loading="lazy"
+                        />
+                        <figcaption>Before</figcaption>
+                      </figure>
+                      <figure>
+                        <img
+                          src="assets/full-bathroom/IMG_0022.jpeg"
+                          alt="After Remodeling — comparison 6"
+                          loading="lazy"
+                        />
+                        <figcaption>After</figcaption>
+                      </figure>
                     </div>
                     <div class="compare-slide" aria-hidden="true">
-                      <figure><img src="assets/full-bathroom/IMG_2656.PNG" alt="Before Remodeling — comparison 7" loading="lazy" /><figcaption>Before</figcaption></figure>
-                      <figure><img src="assets/full-bathroom/IMG_2664.PNG" alt="After Remodeling — comparison 7" loading="lazy" /><figcaption>After</figcaption></figure>
+                      <figure>
+                        <img
+                          src="assets/full-bathroom/IMG_2656.PNG"
+                          alt="Before Remodeling — comparison 7"
+                          loading="lazy"
+                        />
+                        <figcaption>Before</figcaption>
+                      </figure>
+                      <figure>
+                        <img
+                          src="assets/full-bathroom/IMG_2664.PNG"
+                          alt="After Remodeling — comparison 7"
+                          loading="lazy"
+                        />
+                        <figcaption>After</figcaption>
+                      </figure>
                     </div>
                     <div class="compare-slide" aria-hidden="true">
-                      <figure><img src="assets/full-bathroom/IMG_2658.PNG" alt="Before Remodeling — comparison 8" loading="lazy" /><figcaption>Before</figcaption></figure>
-                      <figure><img src="assets/full-bathroom/IMG_2663.PNG" alt="After Remodeling — comparison 8" loading="lazy" /><figcaption>After</figcaption></figure>
+                      <figure>
+                        <img
+                          src="assets/full-bathroom/IMG_2658.PNG"
+                          alt="Before Remodeling — comparison 8"
+                          loading="lazy"
+                        />
+                        <figcaption>Before</figcaption>
+                      </figure>
+                      <figure>
+                        <img
+                          src="assets/full-bathroom/IMG_2663.PNG"
+                          alt="After Remodeling — comparison 8"
+                          loading="lazy"
+                        />
+                        <figcaption>After</figcaption>
+                      </figure>
                     </div>
                     <div class="compare-slide" aria-hidden="true">
-                      <figure><img src="assets/half-bathroom/half-bath-5.JPG" alt="Before Remodeling — comparison 9" loading="lazy" /><figcaption>Before</figcaption></figure>
-                      <figure><img src="assets/half-bathroom/half-bath-4.jpeg" alt="After Remodeling — comparison 9" loading="lazy" /><figcaption>After</figcaption></figure>
+                      <figure>
+                        <img
+                          src="assets/half-bathroom/half-bath-5.JPG"
+                          alt="Before Remodeling — comparison 9"
+                          loading="lazy"
+                        />
+                        <figcaption>Before</figcaption>
+                      </figure>
+                      <figure>
+                        <img
+                          src="assets/half-bathroom/half-bath-4.jpeg"
+                          alt="After Remodeling — comparison 9"
+                          loading="lazy"
+                        />
+                        <figcaption>After</figcaption>
+                      </figure>
                     </div>
                     <div class="compare-slide" aria-hidden="true">
-                      <figure><img src="assets/half-bathroom/half-bath-6.JPG" alt="Before Remodeling — comparison 10" loading="lazy" /><figcaption>Before</figcaption></figure>
-                      <figure><img src="assets/half-bathroom/half-bath-1.jpeg" alt="After Remodeling — comparison 10" loading="lazy" /><figcaption>After</figcaption></figure>
+                      <figure>
+                        <img
+                          src="assets/half-bathroom/half-bath-6.JPG"
+                          alt="Before Remodeling — comparison 10"
+                          loading="lazy"
+                        />
+                        <figcaption>Before</figcaption>
+                      </figure>
+                      <figure>
+                        <img
+                          src="assets/half-bathroom/half-bath-1.jpeg"
+                          alt="After Remodeling — comparison 10"
+                          loading="lazy"
+                        />
+                        <figcaption>After</figcaption>
+                      </figure>
                     </div>
                     <div class="compare-slide" aria-hidden="true">
-                      <figure><img src="assets/half-bathroom/half-bath-before-1.JPG" alt="Before Remodeling — comparison 11" loading="lazy" /><figcaption>Before</figcaption></figure>
-                      <figure><img src="assets/half-bathroom/half-bath-3.jpeg" alt="After Remodeling — comparison 11" loading="lazy" /><figcaption>After</figcaption></figure>
+                      <figure>
+                        <img
+                          src="assets/half-bathroom/half-bath-before-1.JPG"
+                          alt="Before Remodeling — comparison 11"
+                          loading="lazy"
+                        />
+                        <figcaption>Before</figcaption>
+                      </figure>
+                      <figure>
+                        <img
+                          src="assets/half-bathroom/half-bath-3.jpeg"
+                          alt="After Remodeling — comparison 11"
+                          loading="lazy"
+                        />
+                        <figcaption>After</figcaption>
+                      </figure>
                     </div>
-                    <button type="button" class="compare-prev" aria-label="Previous photo">&#10094;</button>
-                    <button type="button" class="compare-next" aria-label="Next photo">&#10095;</button>
+                    <button
+                      type="button"
+                      class="compare-prev"
+                      aria-label="Previous photo"
+                    >
+                      &#10094;
+                    </button>
+                    <button
+                      type="button"
+                      class="compare-next"
+                      aria-label="Next photo"
+                    >
+                      &#10095;
+                    </button>
                   </div>
                   <div class="compare-controls">
-                    <button type="button" class="compare-toggle" aria-label="Pause slideshow">Pause</button>
-                    <div class="compare-dots" role="group" aria-label="Choose photo"></div>
+                    <button
+                      type="button"
+                      class="compare-toggle"
+                      aria-label="Pause slideshow"
+                    >
+                      Pause
+                    </button>
+                    <div
+                      class="compare-dots"
+                      role="group"
+                      aria-label="Choose photo"
+                    ></div>
                   </div>
                 </div>
 
@@ -662,7 +953,6 @@
                     you're updating a full bathroom or improving a half bath, we
                     can help transform the space.
                   </p>
-
                 </div>
               </article>
             </div>
@@ -688,7 +978,15 @@
               </p>
             </div>
 
-            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: -20px 0 32px">
+            <div
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px;
+                margin: -20px 0 32px;
+              "
+            >
               <div
                 style="
                   display: inline-flex;
@@ -731,10 +1029,19 @@
                   background: #182c49;
                 "
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36"
-                  viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                  aria-hidden="true" style="flex-shrink: 0">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="36"
+                  height="36"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  style="flex-shrink: 0"
+                >
                   <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
                   <path d="m9 12 2 2 4-4" />
                 </svg>
@@ -772,9 +1079,7 @@
                   </div>
                 </div>
 
-                <p class="testimonial__disclaimer">
-                  Thumbtack review
-                </p>
+                <p class="testimonial__disclaimer">Thumbtack review</p>
               </article>
 
               <!-- BRENDA C. TESTIMONIAL -->
@@ -787,9 +1092,9 @@
                 <h3>Bathroom Remodel</h3>
 
                 <p class="testimonial__quote">
-                  "Terry was easy to work with, very polite and mannerly. He
-                  did a fantastic job remodeling our bathroom. I would
-                  definitely hire him again. He's a great guy."
+                  "Terry was easy to work with, very polite and mannerly. He did
+                  a fantastic job remodeling our bathroom. I would definitely
+                  hire him again. He's a great guy."
                 </p>
 
                 <div class="testimonial__customer">
@@ -801,9 +1106,7 @@
                   </div>
                 </div>
 
-                <p class="testimonial__disclaimer">
-                  Thumbtack review
-                </p>
+                <p class="testimonial__disclaimer">Thumbtack review</p>
               </article>
 
               <!-- COURTNEY L. TESTIMONIAL -->
@@ -816,7 +1119,9 @@
                 <h3>Bathroom Remodel</h3>
 
                 <p class="testimonial__quote">
-                  "Terry did a great job! He helped me with my bathroom and installed new exterior doors for my home. Highly recommend and will use him in the future again!"
+                  "Terry did a great job! He helped me with my bathroom and
+                  installed new exterior doors for my home. Highly recommend and
+                  will use him in the future again!"
                 </p>
 
                 <div class="testimonial__customer">
@@ -828,9 +1133,7 @@
                   </div>
                 </div>
 
-                <p class="testimonial__disclaimer">
-                  Thumbtack review
-                </p>
+                <p class="testimonial__disclaimer">Thumbtack review</p>
               </article>
             </div>
 
@@ -911,7 +1214,6 @@
          REQUEST A FREE QUOTE / CONTACT
       ======================================== -->
 
-      
       <section id="quote" class="quote">
         <div class="container">
           <div class="row quote__layout">
@@ -921,9 +1223,8 @@
               <h2>Request a Free Bathroom Remodeling Quote</h2>
 
               <p>
-                Thinking about remodeling your bathroom? Tell us a
-                little about your project and we'll look forward to discussing
-                your ideas.
+                Thinking about remodeling your bathroom? Tell us a little about
+                your project and we'll look forward to discussing your ideas.
               </p>
 
               <div class="quote__highlights">
@@ -1031,9 +1332,15 @@
 
                     <select id="service" name="Project Type" required>
                       <option value="">Select a service</option>
-                      <option value="Full Bathroom Remodeling">Full Bathroom Remodeling</option>
-                      <option value="Half Bathroom Remodeling">Half Bathroom Remodeling</option>
-                      <option value="Multiple Bathrooms">Multiple Bathrooms</option>
+                      <option value="Full Bathroom Remodeling">
+                        Full Bathroom Remodeling
+                      </option>
+                      <option value="Half Bathroom Remodeling">
+                        Half Bathroom Remodeling
+                      </option>
+                      <option value="Multiple Bathrooms">
+                        Multiple Bathrooms
+                      </option>
                     </select>
                   </div>
 
@@ -1105,17 +1412,13 @@
           <!-- COMPANY INFORMATION -->
 
           <div class="footer__column footer__company">
-            <a
-              href="./"
-              class="footer__logo"
-              aria-label="HeBuilds LLC home"
-            >
+            <a href="./" class="footer__logo" aria-label="HeBuilds LLC home">
               <img src="assets/logo-silver.svg" alt="HeBuilds LLC" />
             </a>
 
             <p>
-              HeBuilds LLC provides bathroom remodeling services
-              for homeowners throughout Greater Cincinnati.
+              HeBuilds LLC provides bathroom remodeling services for homeowners
+              throughout Greater Cincinnati.
             </p>
           </div>
 
@@ -1137,7 +1440,7 @@
             </ul>
           </div>
 
-<!-- CONTACT -->
+          <!-- CONTACT -->
 
           <div class="footer__column">
             <h3>Contact Us</h3>
@@ -1152,10 +1455,7 @@
               <a href="mailto:hebuildsllc@gmail.com">hebuildsllc@gmail.com</a>
             </p>
 
-            <a
-              href="#quote"
-              class="button button--primary footer__button"
-            >
+            <a href="#quote" class="button button--primary footer__button">
               Request a Free Quote
             </a>
           </div>
@@ -1164,23 +1464,42 @@
         <details id="service-areas" class="footer__areas">
           <summary>Service Areas</summary>
           <div class="footer__areas-grid">
-              <p style="grid-column: 1 / -1; text-align: center;">Proudly serving Butler, Clermont, Hamilton and Warren counties in Southwest Ohio.</p>
-              <div>
-                <h3>Butler County, Ohio</h3>
-                <p>Fairfield, Fairfield Township, Hamilton, Liberty Township, Monroe, and West Chester Township.</p>
-              </div>
-              <div>
-                <h3>Clermont County, Ohio</h3>
-                <p>Amelia, Batavia, Batavia Township, Loveland, Miami Township, and Milford.</p>
-              </div>
-              <div>
-                <h3>Hamilton County, Ohio</h3>
-                <p>Anderson Township, Blue Ash, Cincinnati, Colerain Township, Delhi Township, Green Township, Harrison, Indian Hill, Loveland, Madeira, Mariemont, Miami Township, Montgomery, Norwood, Sharonville, Springfield Township, Sycamore Township, Symmes Township, Whitewater Township, Wyoming, and surrounding communities.</p>
-              </div>
-              <div>
-                <h3>Warren County, Ohio</h3>
-                <p>Deerfield Township, Landen, Lebanon, Maineville, Mason, and South Lebanon.</p>
-              </div>
+            <p style="grid-column: 1 / -1; text-align: center">
+              Proudly serving Butler, Clermont, Hamilton and Warren counties in
+              Southwest Ohio.
+            </p>
+            <div>
+              <h3>Butler County, Ohio</h3>
+              <p>
+                Fairfield, Fairfield Township, Hamilton, Liberty Township,
+                Monroe, and West Chester Township.
+              </p>
+            </div>
+            <div>
+              <h3>Clermont County, Ohio</h3>
+              <p>
+                Amelia, Batavia, Batavia Township, Loveland, Miami Township, and
+                Milford.
+              </p>
+            </div>
+            <div>
+              <h3>Hamilton County, Ohio</h3>
+              <p>
+                Anderson Township, Blue Ash, Cincinnati, Colerain Township,
+                Delhi Township, Green Township, Harrison, Indian Hill, Loveland,
+                Madeira, Mariemont, Miami Township, Montgomery, Norwood,
+                Sharonville, Springfield Township, Sycamore Township, Symmes
+                Township, Whitewater Township, Wyoming, and surrounding
+                communities.
+              </p>
+            </div>
+            <div>
+              <h3>Warren County, Ohio</h3>
+              <p>
+                Deerfield Township, Landen, Lebanon, Maineville, Mason, and
+                South Lebanon.
+              </p>
+            </div>
           </div>
         </details>
 
@@ -1193,34 +1512,60 @@
     <!-- ========================================
        MOBILE MENU JAVASCRIPT
     ======================================== -->
-  <script>
-    (() => {
-      const root = document.querySelector('.compare-slideshow');
-      if (!root) return;
-      const slides = [...root.querySelectorAll('.compare-slide')];
-      const toggle = root.querySelector('.compare-toggle');
-      const dots = root.querySelector('.compare-dots');
-      let current = 0, timer, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const buttons = slides.map((_, i) => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'compare-dot';
-        b.setAttribute('aria-label', `Show comparison ${i + 1}`);
-        b.addEventListener('click', () => { show(i); restart(); }); dots.append(b); return b;
-      });
-      function show(i) {
-        current = (i + slides.length) % slides.length;
-        slides.forEach((slide, n) => { slide.classList.toggle('is-active', n === current); slide.setAttribute('aria-hidden', String(n !== current)); buttons[n].setAttribute('aria-current', String(n === current)); });
-      }
-      function restart() {
-        clearInterval(timer);
-        toggle.textContent = playing ? 'Pause' : 'Play';
-        toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
-        if (playing) timer = setInterval(() => show(current + 1), 5000);
-      }
-      root.querySelector('.compare-prev').addEventListener('click', () => { show(current - 1); restart(); });
-      root.querySelector('.compare-next').addEventListener('click', () => { show(current + 1); restart(); });
-      toggle.addEventListener('click', () => { playing = !playing; restart(); });
-      show(0); restart();
-    })();
+    <script>
+      (() => {
+        const root = document.querySelector(".compare-slideshow");
+        if (!root) return;
+        const slides = [...root.querySelectorAll(".compare-slide")];
+        const toggle = root.querySelector(".compare-toggle");
+        const dots = root.querySelector(".compare-dots");
+        let current = 0,
+          timer,
+          playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const buttons = slides.map((_, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "compare-dot";
+          b.setAttribute("aria-label", `Show comparison ${i + 1}`);
+          b.addEventListener("click", () => {
+            show(i);
+            restart();
+          });
+          dots.append(b);
+          return b;
+        });
+        function show(i) {
+          current = (i + slides.length) % slides.length;
+          slides.forEach((slide, n) => {
+            slide.classList.toggle("is-active", n === current);
+            slide.setAttribute("aria-hidden", String(n !== current));
+            buttons[n].setAttribute("aria-current", String(n === current));
+          });
+        }
+        function restart() {
+          clearInterval(timer);
+          toggle.textContent = playing ? "Pause" : "Play";
+          toggle.setAttribute(
+            "aria-label",
+            playing ? "Pause slideshow" : "Play slideshow",
+          );
+          if (playing) timer = setInterval(() => show(current + 1), 5000);
+        }
+        root.querySelector(".compare-prev").addEventListener("click", () => {
+          show(current - 1);
+          restart();
+        });
+        root.querySelector(".compare-next").addEventListener("click", () => {
+          show(current + 1);
+          restart();
+        });
+        toggle.addEventListener("click", () => {
+          playing = !playing;
+          restart();
+        });
+        show(0);
+        restart();
+      })();
     </script>
   </body>
 </html>
