@@ -408,6 +408,11 @@
       }
     </script>
     <script src="script.js" defer></script>
+    <script
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+      async
+      defer
+    ></script>
   </head>
 
   <body>
@@ -1255,22 +1260,9 @@
 
               <form
                 class="quote__form"
-                action="https://formsubmit.co/hebuildsllc@gmail.com"
+                action="/api/quote"
                 method="POST"
               >
-                <input
-                  type="hidden"
-                  name="_subject"
-                  value="New HeBuilds LLC Website Quote Request"
-                />
-
-                <input
-                  type="hidden"
-                  name="_next"
-                  value="https://www.hebuildsbathrooms.com/thank-you.html"
-                />
-
-                <input type="hidden" name="_captcha" value="true" />
 
                 <div class="form__honeypot">
                   <input
@@ -1390,6 +1382,23 @@
                     required
                   ></textarea>
                 </div>
+
+                <div
+                  class="cf-turnstile"
+                  data-sitekey="0x4AAAAAAG2zKDjsM_1wrqn8"
+                  data-action="quote"
+                  data-size="compact"
+                  data-refresh-expired="auto"
+                  style="max-width: 100%; margin: 12px 0"
+                ></div>
+
+                <p
+                  id="quote-status"
+                  role="status"
+                  aria-live="polite"
+                  style="margin: 10px 0; color: #213b5e"
+                  hidden
+                ></p>
 
                 <button
                   type="submit"
@@ -1571,6 +1580,82 @@
         });
         show(0);
         restart();
+      })();
+    </script>
+    <script>
+      // Submit the quote securely without navigating away on errors.
+      (() => {
+        const form = document.querySelector(".quote__form");
+        const status = document.getElementById("quote-status");
+        const submit = form?.querySelector(".quote__submit");
+
+        if (!form || !status || !submit) return;
+
+        function showStatus(message, error = false) {
+          status.hidden = false;
+          status.textContent = message;
+          status.style.color = error ? "#a12828" : "#213b5e";
+        }
+
+        let submitting = false;
+
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+
+          if (submitting) return;
+
+          const data = new FormData(form);
+          if (!data.get("cf-turnstile-response")) {
+            showStatus(
+              "Please wait for the security check to complete, then try again.",
+              true
+            );
+            return;
+          }
+
+          submitting = true;
+          submit.disabled = true;
+          submit.textContent = "Submitting...";
+          showStatus("Sending your quote request. Please wait.");
+
+          try {
+            const response = await fetch(form.action, {
+              method: "POST",
+              headers: { Accept: "application/json" },
+              body: new URLSearchParams(data),
+              credentials: "same-origin"
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || result.ok !== true) {
+              showStatus(
+                result.message || "Unable to confirm your request. Please try again or contact HeBuilds directly.",
+                true
+              );
+              return;
+            }
+
+            window.location.assign("/thank-you.html");
+          } catch {
+            showStatus(
+              "We could not confirm your request. Please contact HeBuilds directly if the problem continues.",
+              true
+            );
+          } finally {
+            submitting = false;
+            submit.disabled = false;
+            submit.textContent = "Submit Quote Request";
+
+            if (window.turnstile) {
+              try {
+                window.turnstile.reset();
+              } catch {
+                // The widget may not have loaded yet.
+              }
+            }
+          }
+        });
       })();
     </script>
   </body>
