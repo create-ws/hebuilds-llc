@@ -318,7 +318,7 @@ export async function onRequest({ request, env }) {
       stage = "GOOGLE-GET";
       upstream = await fetch(redirectURL.href, {
         method: "GET",
-        redirect: "error"
+        redirect: "manual"
       });
     }
 
