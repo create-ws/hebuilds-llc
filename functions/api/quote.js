@@ -66,7 +66,7 @@ function respond(request, status, message, emailSent = false) {
   const headers = {
     "Cache-Control": "no-store",
     "X-Content-Type-Options": "nosniff",
-    "X-Quote-Version": "2"
+    "X-Quote-Version": "3"
   };
 
   if (status === 405) headers.Allow = "POST";
@@ -101,21 +101,9 @@ function respond(request, status, message, emailSent = false) {
 }
 
 // Return a fixed diagnostic code, never user data, secrets or upstream URLs.
-function problem(request, code, status = 502) {
+function problem(request, code, status = 503) {
   console.warn("[HeBuilds quote] " + code);
   return respond(request, status, UNAVAILABLE + " Reference: " + code + ".");
-}
-
-// Use an explicit request-scoped timeout instead of depending on
-// AbortSignal.timeout support in the deployment's compatibility settings.
-async function fetchWithTimeout(url, options, milliseconds) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), milliseconds);
-  try {
-    return await fetch(url, { ...options, signal: controller.signal });
-  } finally {
-    clearTimeout(timer);
-  }
 }
 
 // Read at most 64 KiB, even if Content-Length is absent or incorrect.
@@ -162,31 +150,60 @@ async function readForm(request) {
   return new URLSearchParams(new TextDecoder().decode(bytes));
 }
 
-async function verifyTurnstile(token, request, secret) {
-  const data = new URLSearchParams({
-    secret,
-    response: token
-  });
+// Only known provider error codes are recorded, never the token or secret.
+const TURNSTILE_CODES = new Set([
+  "missing-input-secret", "invalid-input-secret", "missing-input-response",
+  "invalid-input-response", "bad-request", "timeout-or-duplicate", "internal-error"
+]);
 
-  const ip = request.headers.get("CF-Connecting-IP");
-
-  if (ip) data.set("remoteip", ip);
-
-  const response = await fetchWithTimeout(
-    "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-    {
-      method: "POST",
-      body: data,
-      redirect: "error"
-    },
-    12000
-  );
-
-  if (!response.ok) {
-    return { passed: false, unavailable: true, status: response.status };
+async function verifyTurnstile(token, secret) {
+  // Send plain JSON using the documented siteverify format. The optional
+  // visitor IP is not needed. Never forward the secret through a redirect.
+  let response;
+  try {
+    response = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ secret, response: token }),
+        redirect: "manual"
+      }
+    );
+  } catch (error) {
+    const kind = error?.name === "TypeError" ? "TYPEERROR" : "ERROR";
+    return { passed: false, unavailable: true, code: "TURNSTILE-FETCH-" + kind };
   }
 
-  const result = await response.json();
+  if (!response.ok) {
+    return { passed: false, unavailable: true, code: "TURNSTILE-HTTP-" + response.status };
+  }
+
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    return { passed: false, unavailable: true, code: "TURNSTILE-JSON" };
+  }
+
+  if (!result || typeof result.success !== "boolean") {
+    return { passed: false, unavailable: true, code: "TURNSTILE-INVALID-RESULT" };
+  }
+
+  if (!result.success) {
+    const codes = Array.isArray(result["error-codes"])
+      ? result["error-codes"].filter(code => TURNSTILE_CODES.has(code))
+      : [];
+
+    console.warn("[HeBuilds quote] TURNSTILE-REJECTED " + (codes.join(",") || "unknown"));
+
+    if (codes.includes("invalid-input-secret") || codes.includes("missing-input-secret")) {
+      return { passed: false, unavailable: true, code: "TURNSTILE-SECRET" };
+    }
+    if (codes.includes("internal-error")) {
+      return { passed: false, unavailable: true, code: "TURNSTILE-INTERNAL" };
+    }
+  }
 
   return {
     passed:
@@ -266,10 +283,10 @@ export async function onRequest({ request, env }) {
     }
 
     stage = "TURNSTILE";
-    const verification = await verifyTurnstile(token, request, env.TURNSTILE_SECRET);
+    const verification = await verifyTurnstile(token, env.TURNSTILE_SECRET);
 
     if (verification.unavailable) {
-      return problem(request, "TURNSTILE-HTTP-" + verification.status);
+      return problem(request, verification.code);
     }
     if (!verification.passed) {
       return respond(request, 403, SECURITY_ERROR);
@@ -280,12 +297,12 @@ export async function onRequest({ request, env }) {
     // Follow only that expected redirect with GET, so the secret and quote
     // are never forwarded in another POST.
     stage = "GOOGLE-POST";
-    let upstream = await fetchWithTimeout(processorURL.href, {
+    let upstream = await fetch(processorURL.href, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...quote, secret: env.QUOTE_SECRET }),
       redirect: "manual"
-    }, 45000);
+    });
 
     stage = "GOOGLE-REDIRECT";
     if ([301, 302, 303].includes(upstream.status)) {
@@ -299,10 +316,10 @@ export async function onRequest({ request, env }) {
       }
 
       stage = "GOOGLE-GET";
-      upstream = await fetchWithTimeout(redirectURL.href, {
+      upstream = await fetch(redirectURL.href, {
         method: "GET",
         redirect: "error"
-      }, 15000);
+      });
     }
 
     if (!upstream.ok) return problem(request, stage + "-HTTP-" + upstream.status);
