@@ -65,7 +65,8 @@ function respond(request, status, message, emailSent = false) {
   const ok = status >= 200 && status < 300;
   const headers = {
     "Cache-Control": "no-store",
-    "X-Content-Type-Options": "nosniff"
+    "X-Content-Type-Options": "nosniff",
+    "X-Quote-Version": "2"
   };
 
   if (status === 405) headers.Allow = "POST";
@@ -97,6 +98,24 @@ function respond(request, status, message, emailSent = false) {
       headers: { ...headers, "Content-Type": "text/html; charset=utf-8" }
     }
   );
+}
+
+// Return a fixed diagnostic code, never user data, secrets or upstream URLs.
+function problem(request, code, status = 502) {
+  console.warn("[HeBuilds quote] " + code);
+  return respond(request, status, UNAVAILABLE + " Reference: " + code + ".");
+}
+
+// Use an explicit request-scoped timeout instead of depending on
+// AbortSignal.timeout support in the deployment's compatibility settings.
+async function fetchWithTimeout(url, options, milliseconds) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), milliseconds);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 // Read at most 64 KiB, even if Content-Length is absent or incorrect.
@@ -153,28 +172,34 @@ async function verifyTurnstile(token, request, secret) {
 
   if (ip) data.set("remoteip", ip);
 
-  const response = await fetch(
+  const response = await fetchWithTimeout(
     "https://challenges.cloudflare.com/turnstile/v0/siteverify",
     {
       method: "POST",
       body: data,
-      signal: AbortSignal.timeout(10000),
       redirect: "error"
-    }
+    },
+    12000
   );
 
-  if (!response.ok) throw new Error("Turnstile unavailable");
+  if (!response.ok) {
+    return { passed: false, unavailable: true, status: response.status };
+  }
 
   const result = await response.json();
 
-  return (
-    result.success === true &&
-    result.hostname === SITE_HOST &&
-    result.action === "quote"
-  );
+  return {
+    passed:
+      result.success === true &&
+      result.hostname === SITE_HOST &&
+      result.action === "quote",
+    unavailable: false
+  };
 }
 
 export async function onRequest({ request, env }) {
+  let stage = "CONFIG";
+
   try {
     if (request.method !== "POST") {
       return respond(request, 405, "Please use the quote form on our website.");
@@ -189,7 +214,7 @@ export async function onRequest({ request, env }) {
     }
 
     if (!env.APPS_SCRIPT_URL || !env.QUOTE_SECRET || !env.TURNSTILE_SECRET) {
-      return respond(request, 503, UNAVAILABLE);
+      return problem(request, "CONFIG-01", 503);
     }
 
     const processorURL = new URL(env.APPS_SCRIPT_URL);
@@ -200,9 +225,10 @@ export async function onRequest({ request, env }) {
       processorURL.search ||
       processorURL.hash
     ) {
-      return respond(request, 503, UNAVAILABLE);
+      return problem(request, "CONFIG-02", 503);
     }
 
+    stage = "BODY";
     const data = await readForm(request);
 
     if (!data || data.getAll("_honey").length > 1 || data.get("_honey")) {
@@ -235,7 +261,17 @@ export async function onRequest({ request, env }) {
 
     const token = acceptableInput(data, "cf-turnstile-response", 2048);
 
-    if (!token || !(await verifyTurnstile(token, request, env.TURNSTILE_SECRET))) {
+    if (!token) {
+      return respond(request, 403, SECURITY_ERROR);
+    }
+
+    stage = "TURNSTILE";
+    const verification = await verifyTurnstile(token, request, env.TURNSTILE_SECRET);
+
+    if (verification.unavailable) {
+      return problem(request, "TURNSTILE-HTTP-" + verification.status);
+    }
+    if (!verification.passed) {
       return respond(request, 403, SECURITY_ERROR);
     }
 
@@ -243,44 +279,50 @@ export async function onRequest({ request, env }) {
     // ContentService sends a redirect to a Google-hosted response.
     // Follow only that expected redirect with GET, so the secret and quote
     // are never forwarded in another POST.
-    let upstream = await fetch(processorURL.href, {
+    stage = "GOOGLE-POST";
+    let upstream = await fetchWithTimeout(processorURL.href, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...quote, secret: env.QUOTE_SECRET }),
-      redirect: "manual",
-      signal: AbortSignal.timeout(25000)
-    });
+      redirect: "manual"
+    }, 45000);
 
+    stage = "GOOGLE-REDIRECT";
     if ([301, 302, 303].includes(upstream.status)) {
       const location = upstream.headers.get("Location");
-      if (!location) return respond(request, 502, UNAVAILABLE);
+      if (!location) return problem(request, "GOOGLE-REDIRECT-01");
 
       const redirectURL = new URL(location, processorURL);
 
       if (redirectURL.origin !== "https://script.googleusercontent.com") {
-        return respond(request, 502, UNAVAILABLE);
+        return problem(request, "GOOGLE-REDIRECT-02");
       }
 
-      upstream = await fetch(redirectURL.href, {
+      stage = "GOOGLE-GET";
+      upstream = await fetchWithTimeout(redirectURL.href, {
         method: "GET",
-        redirect: "error",
-        signal: AbortSignal.timeout(10000)
-      });
+        redirect: "error"
+      }, 15000);
     }
 
-    if (!upstream.ok) return respond(request, 502, UNAVAILABLE);
+    if (!upstream.ok) return problem(request, stage + "-HTTP-" + upstream.status);
 
+    stage = "GOOGLE-JSON";
     const result = await upstream.json();
 
     if (result.ok !== true || typeof result.emailed !== "boolean") {
-      return respond(request, 502, UNAVAILABLE);
+      return problem(request, "GOOGLE-REJECTED");
     }
 
     // Apps Script records the quote before attempting email. If email fails,
     // the request is still safely captured and the sheet marks it "Failed".
     // The caller can distinguish captured requests from successful email sends.
     return respond(request, 200, "", result.emailed);
-  } catch {
-    return respond(request, 502, UNAVAILABLE);
+  } catch (error) {
+    // Do not log error.message: upstream errors might contain sensitive URLs.
+    const suffix = error?.name === "AbortError" || error?.name === "TimeoutError"
+      ? "TIMEOUT"
+      : "EXCEPTION";
+    return problem(request, stage + "-" + suffix);
   }
 }
