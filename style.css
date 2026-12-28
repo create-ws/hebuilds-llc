@@ -140,7 +140,7 @@ section[id] {
 }
 
 .section__eyebrow {
-  color: #55749b;
+  color: #49678b;
 
   font-size: 12px;
 
@@ -174,7 +174,7 @@ section[id] {
 }
 
 .section__heading > p:last-child {
-  color: var(--muted);
+  color: #526176;
 
   max-width: 670px;
 
@@ -1541,7 +1541,7 @@ section[id] {
 }
 
 .testimonial__disclaimer {
-  color: #7b8798;
+  color: #596779;
 
   font-size: 11px;
 
